@@ -1,4 +1,6 @@
-# Paralelní texty
+# Dvojzpěv
+
+Není to oficiální aplikace Spotify.
 
 Stránka, která najde text písně a zobrazí ho spolu s anglickým překladem, vedle sebe nebo pod řádky.
 
@@ -18,5 +20,6 @@ Přihlášení se ukládá jen v prohlížeči.
 
 | Verze | Datum | Změna |
 |---|---|---|
+| 4.0 | 18. 12. 2026 | Nový název Dvojzpěv, nové rozložení a vzhled, animace, domovská stránka, seznamy skladeb |
 | 3.0 | 18. 12. 2026 | Knihovna a playlisty, přehrávač, zařízení, ukládání skladeb, fronta |
 | 2.4 | 18. 12. 2026 | Napojení na Spotify, první verze na webu |
