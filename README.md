@@ -1,27 +1,28 @@
 # Parallels
 
-Není to oficiální aplikace Spotify.
+Song lyrics next to their English translation, side by side or interlinear. Connects to Spotify, so the lyrics follow whatever is playing.
 
-Stránka, která najde text písně a zobrazí ho spolu s anglickým překladem, vedle sebe nebo pod řádky.
+Not an official Spotify app.
 
-Adresa: https://vilmic002.github.io/paralelni-texty/
+https://vilmic002.github.io/paralelni-texty/
 
-Celý nástroj je v souboru `index.html`. Texty písní v repozitáři nejsou, stránka je načítá až při hledání z LRCLIB a lyrics.ovh. Překládá Google Translate, záložně MyMemory.
+The whole tool is in `index.html`. No lyrics are stored in this repository; the page loads them on demand from LRCLIB and lyrics.ovh. Translation is by Google Translate, with MyMemory as a fallback.
 
-## Připojení Spotify
+## Connecting Spotify
 
-1. Na https://developer.spotify.com/dashboard vytvořte aplikaci a zaškrtněte Web API.
-2. Do Redirect URIs vložte `https://vilmic002.github.io/paralelni-texty/`.
-3. Client ID vložte na stránce do části „Připojit Spotify“. Client Secret není potřeba.
+1. Create an app at https://developer.spotify.com/dashboard and tick Web API.
+2. Add `https://vilmic002.github.io/paralelni-texty/` to Redirect URIs.
+3. Paste the Client ID into the library panel on the page. The Client Secret is not needed.
 
-Přihlášení se ukládá jen v prohlížeči.
+Spotify Premium is required. The login is stored only in your browser.
 
-## Verze
+## Versions
 
-| Verze | Datum | Změna |
+| Version | Date | Change |
 |---|---|---|
-| 4.2 | 18. 12. 2026 | Černo-zelená paleta |
-| 4.1 | 18. 12. 2026 | Název Parallels, opravené tlačítko textu v přehrávači |
-| 4.0 | 18. 12. 2026 | Nový název Dvojzpěv, nové rozložení a vzhled, animace, domovská stránka, seznamy skladeb |
-| 3.0 | 18. 12. 2026 | Knihovna a playlisty, přehrávač, zařízení, ukládání skladeb, fronta |
-| 2.4 | 18. 12. 2026 | Napojení na Spotify, první verze na webu |
+| 4.3 | 18 December 2026 | English interface |
+| 4.2 | 18 December 2026 | Black and green palette |
+| 4.1 | 18 December 2026 | Renamed to Parallels, fixed the lyrics button in the player |
+| 4.0 | 18 December 2026 | New layout and look, animations, home page, song lists |
+| 3.0 | 18 December 2026 | Library and playlists, player, devices, saving songs, queue |
+| 2.4 | 18 December 2026 | Spotify connection, first version on the web |

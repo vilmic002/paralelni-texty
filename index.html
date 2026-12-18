@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="cs" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -39,7 +39,7 @@ small{font-size:13px;color:var(--soft)}
 .panel{background:var(--panel);border-radius:10px;min-height:0;min-width:0;overflow:hidden}
 *{scrollbar-width:thin;scrollbar-color:var(--up2) transparent}
 
-/* horní lišta */
+/* top bar */
 #top{grid-column:1/-1;display:grid;grid-template-columns:1fr minmax(280px,620px) 1fr;gap:16px;align-items:center;padding:2px 8px}
 #brand{display:flex;align-items:center;gap:10px;justify-self:start;font-weight:800;font-size:19px;letter-spacing:-.02em}
 #brand svg{width:34px;height:34px}
@@ -56,7 +56,7 @@ small{font-size:13px;color:var(--soft)}
 #find button:hover{transform:scale(1.06)}
 .right{display:flex;justify-content:flex-end;align-items:center;gap:6px}
 
-/* knihovna */
+/* library */
 #lib{display:flex;flex-direction:column}
 #libHead{display:flex;align-items:center;gap:10px;padding:14px 12px 8px 18px;font-weight:700;color:var(--soft)}
 #libHead button:first-child{display:flex;align-items:center;gap:10px;transition:color .15s;font-weight:700}#libHead button:first-child:hover{color:var(--ink)}
@@ -86,7 +86,7 @@ small{font-size:13px;color:var(--soft)}
 #join input{width:100%;background:var(--up);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:4px 0 12px}
 .rail #join{display:none}
 
-/* střed */
+/* center */
 #center{grid-column:2;position:relative;overflow:auto;--hero:hsl(var(--hh) var(--hs) var(--hl));transition:--hero .8s;overflow-anchor:none;container-type:inline-size}
 .view{min-height:100%;background:linear-gradient(var(--hero),color-mix(in srgb,var(--hero) 35%,var(--panel)) 250px,var(--panel) 480px);padding-bottom:60px;animation:view .35s cubic-bezier(.2,.8,.2,1)}
 @keyframes view{from{opacity:0;transform:translateY(10px)}}
@@ -131,7 +131,7 @@ small{font-size:13px;color:var(--soft)}
 .sk{display:block;border-radius:6px;height:.8em;margin:.28em 0;background:linear-gradient(90deg,var(--up) 25%,var(--up2) 50%,var(--up) 75%);background-size:300% 100%;animation:sk 1.3s infinite linear}
 @keyframes sk{from{background-position:150% 0}to{background-position:-150% 0}}
 
-/* seznam skladeb */
+/* song list */
 #listFilter{margin-left:auto;border:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);padding:8px 16px;font-size:14px;width:200px}
 #rows{padding:0 20px}
 .tr{display:grid;grid-template-columns:40px minmax(0,5fr) minmax(0,3fr) 52px;gap:12px;align-items:center;border-radius:8px;padding:0 8px;color:var(--soft);font-size:14.500px;transition:background .12s;animation:line .35s both;animation-delay:calc(var(--i)*18ms)}
@@ -152,7 +152,7 @@ small{font-size:13px;color:var(--soft)}
 .playing .eq b{animation:eq .9s infinite alternate ease-in-out}.eq b:nth-child(2){animation-delay:-.5s!important}.eq b:nth-child(3){animation-delay:-.8s!important}
 @keyframes eq{to{height:100%}}
 
-/* domů */
+/* home */
 #home{padding:28px}
 #home h1{font-size:32px;font-weight:800;letter-spacing:-.03em;line-height:1.15;max-width:18em}
 #home>p{color:color-mix(in srgb,var(--ink) 78%,transparent);margin-top:6px;max-width:60ch}
@@ -165,7 +165,7 @@ small{font-size:13px;color:var(--soft)}
 .card .art svg{width:36%;height:36%}
 .card .ttl{font-weight:600}
 
-/* pravý panel */
+/* right panel */
 #side{overflow:auto;padding:18px;display:flex;flex-direction:column;gap:22px}
 .noside #side{display:none}
 #side h2{font-size:16px;font-weight:700;margin-bottom:8px}
@@ -186,7 +186,7 @@ small{font-size:13px;color:var(--soft)}
 #versions button[aria-current=true]{color:var(--accent)}
 #foot{margin-top:auto;font-size:12px;color:var(--soft)}
 
-/* přehrávač */
+/* player */
 #player{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:center;height:72px;padding:0 10px;position:relative;z-index:11;animation:up .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(80px)}}
 #plNow{display:flex;align-items:center;gap:14px;min-width:0}#plNow .art{width:56px;height:56px}
@@ -204,7 +204,7 @@ input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;m
 input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.5)}
 input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb,#size::-webkit-slider-thumb{transform:none}
 
-/* vrstvy */
+/* layers */
 #shade{position:fixed;inset:0;z-index:9;background:rgb(0 0 0/.62);opacity:0;pointer-events:none;transition:opacity .35s}
 .focus #shade,.drawer #shade{opacity:1;pointer-events:auto}
 .focus #center{z-index:10}.focus .hero,.focus #acts{opacity:.25}
@@ -246,69 +246,69 @@ dialog form{display:flex;gap:8px;justify-content:flex-end}
 </head>
 <body>
 <header id="top">
- <div class="left"><button type="button" class="ico m" id="libOpen" aria-label="Otevřít knihovnu" data-i="lib"></button><button type="button" id="brand" aria-label="Parallels, domů"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#fff"/><rect x="8" y="9.500" width="18" height="4.500" rx="2.250" fill="#121212"/><rect x="8" y="17" width="12" height="4.500" rx="2.250" fill="#8a8a8a"/><circle cx="24" cy="23" r="3" fill="#8a8a8a"/></svg><span>Parallels</span></button><button type="button" class="ico" id="back" aria-label="Zpět" data-i="back" disabled></button></div>
- <form id="find" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 1 0 4.600 13.400l4.700 4.800 1.500-1.500-4.800-4.700A7.500 7.500 0 0 0 10.500 3zm0 2.200a5.300 5.300 0 1 1 0 10.600 5.300 5.300 0 0 1 0-10.600z"/></svg><input id="title" required autocomplete="off" placeholder="Název skladby" aria-label="Název skladby"><input id="artist" autocomplete="off" placeholder="Interpret" aria-label="Interpret, nepovinné"><button aria-label="Najít text" data-i="go"></button></form>
- <div class="right"><button type="button" class="ico" id="pasteBtn" aria-label="Vložit vlastní text" title="Vložit vlastní text" data-i="pen"></button><button type="button" class="ico" id="theme"></button><button type="button" class="ico" id="sideBtn" aria-label="Podrobnosti o skladbě" title="Podrobnosti o skladbě" data-i="side"></button></div>
+ <div class="left"><button type="button" class="ico m" id="libOpen" aria-label="Open library" data-i="lib"></button><button type="button" id="brand" aria-label="Parallels, home"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#fff"/><rect x="8" y="9.500" width="18" height="4.500" rx="2.250" fill="#121212"/><rect x="8" y="17" width="12" height="4.500" rx="2.250" fill="#8a8a8a"/><circle cx="24" cy="23" r="3" fill="#8a8a8a"/></svg><span>Parallels</span></button><button type="button" class="ico" id="back" aria-label="Back" data-i="back" disabled></button></div>
+ <form id="find" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 3a7.500 7.500 0 1 0 4.600 13.400l4.700 4.800 1.500-1.500-4.800-4.700A7.500 7.500 0 0 0 10.500 3zm0 2.200a5.300 5.300 0 1 1 0 10.600 5.300 5.300 0 0 1 0-10.600z"/></svg><input id="title" required autocomplete="off" placeholder="Song title" aria-label="Song title"><input id="artist" autocomplete="off" placeholder="Artist" aria-label="Artist, optional"><button aria-label="Find lyrics" data-i="go"></button></form>
+ <div class="right"><button type="button" class="ico" id="pasteBtn" aria-label="Paste lyrics" title="Paste lyrics" data-i="pen"></button><button type="button" class="ico" id="theme"></button><button type="button" class="ico" id="sideBtn" aria-label="Song details" title="Song details" data-i="side"></button></div>
 </header>
-<nav id="lib" class="panel" aria-label="Knihovna">
- <div id="libHead"><button type="button" id="railBtn" title="Sbalit nebo rozbalit knihovnu"><i data-i="lib" style="display:contents"></i><b>Knihovna</b></button><button type="button" class="ico" id="spMore" aria-label="Nastavení Spotify" title="Nastavení Spotify" data-i="more" style="margin-left:auto" hidden></button></div>
+<nav id="lib" class="panel" aria-label="Library">
+ <div id="libHead"><button type="button" id="railBtn" title="Collapse or expand library"><i data-i="lib" style="display:contents"></i><b>Library</b></button><button type="button" class="ico" id="spMore" aria-label="Spotify settings" title="Spotify settings" data-i="more" style="margin-left:auto" hidden></button></div>
  <div id="join">
-  <h2 id="joinName">Připojte svoje Spotify</h2><p id="joinWhy">Uvidíte tu svoje playlisty a text se otevře sám podle toho, co hraje.</p>
-  <div id="spAgainBox" hidden style="margin-top:14px"><button type="button" class="pill hot" id="spAgain">Přihlásit znovu</button></div>
+  <h2 id="joinName">Connect your Spotify</h2><p id="joinWhy">See your playlists here and let the lyrics follow whatever is playing.</p>
+  <div id="spAgainBox" hidden style="margin-top:14px"><button type="button" class="pill hot" id="spAgain">Log in again</button></div>
   <div id="spForm"><ol>
-   <li>Na <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com</a> vytvořte aplikaci a zaškrtněte Web API.</li>
-   <li>Do Redirect URIs vložte <code id="spUri"></code></li><li>Vložte sem Client ID. Client Secret nezadávejte.</li></ol>
-   <form id="spF"><label>Client ID<input id="spId" required pattern="\s*[0-9a-fA-F]{32}\s*" title="32 znaků z nastavení aplikace" autocomplete="off"></label><button class="pill hot">Přihlásit</button></form></div>
+   <li>Create an app at <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com</a> and tick Web API.</li>
+   <li>Add this to Redirect URIs <code id="spUri"></code></li><li>Paste the Client ID here. Don't enter the Client Secret.</li></ol>
+   <form id="spF"><label>Client ID<input id="spId" required pattern="\s*[0-9a-fA-F]{32}\s*" title="32 characters from the app settings" autocomplete="off"></label><button class="pill hot">Log in</button></form></div>
  </div>
- <input id="libFilter" type="search" placeholder="Hledat v knihovně" aria-label="Hledat v knihovně" hidden>
+ <input id="libFilter" type="search" placeholder="Search library" aria-label="Search library" hidden>
  <div id="libList" hidden></div>
 </nav>
 <main id="center" class="panel">
  <section class="view" id="vHome"><div id="home"></div></section>
  <section class="view" id="vList" hidden>
   <div class="hero" id="listHero"></div>
-  <div class="bar"><button type="button" class="round" id="listPlay" aria-label="Přehrát celý seznam" data-i="play"></button><input id="listFilter" type="search" placeholder="Hledat v seznamu" aria-label="Hledat v seznamu"></div>
+  <div class="bar"><button type="button" class="round" id="listPlay" aria-label="Play the whole list" data-i="play"></button><input id="listFilter" type="search" placeholder="Search in list" aria-label="Search in list"></div>
   <div id="rows"></div>
  </section>
  <section class="view" id="vSong" hidden>
   <div class="hero" id="songHero"><img id="cover" class="big" alt="" hidden><span id="noCover" class="big" data-i="note"></span><div><h1 id="name"></h1><p id="by"></p></div></div>
-  <div class="bar"><div id="acts" hidden><button type="button" class="round" id="aPlay" aria-label="Přehrát tuto skladbu" data-i="play"></button><button type="button" class="ico" id="aLike" data-i="heart"></button><button type="button" class="ico" id="aAdd" aria-label="Přidat do playlistu" title="Přidat do playlistu" data-i="plus"></button><button type="button" class="ico" id="aQueue" aria-label="Přidat do fronty" title="Přidat do fronty" data-i="queue"></button></div>
+  <div class="bar"><div id="acts" hidden><button type="button" class="round" id="aPlay" aria-label="Play this song" data-i="play"></button><button type="button" class="ico" id="aLike" data-i="heart"></button><button type="button" class="ico" id="aAdd" aria-label="Add to playlist" title="Add to playlist" data-i="plus"></button><button type="button" class="ico" id="aQueue" aria-label="Add to queue" title="Add to queue" data-i="queue"></button></div>
    <div id="tools" hidden>
-    <div class="seg" id="view" role="group" aria-label="Zobrazení překladu"><i></i><button type="button" data-v="par">Vedle sebe</button><button type="button" data-v="inter">Pod řádky</button></div>
-    <label class="aa" title="Velikost písma"><small>A</small><input type="range" id="size" min="13" max="56" aria-label="Velikost písma">A</label>
-    <div id="auto"><button type="button" class="pill" id="play"></button><span id="pos">0:00</span>/<input id="dur" aria-label="Délka skladby (min:s)" title="Délka skladby, lze přepsat"></div>
-    <button type="button" class="ico" id="focus" aria-pressed="false" aria-label="Soustředění" title="Soustředění (ztmaví okolí)" data-i="focus"></button>
+    <div class="seg" id="view" role="group" aria-label="Translation layout"><i></i><button type="button" data-v="par">Side by side</button><button type="button" data-v="inter">Interlinear</button></div>
+    <label class="aa" title="Font size"><small>A</small><input type="range" id="size" min="13" max="56" aria-label="Font size">A</label>
+    <div id="auto"><button type="button" class="pill" id="play"></button><span id="pos">0:00</span>/<input id="dur" aria-label="Song length (min:s)" title="Song length, editable"></div>
+    <button type="button" class="ico" id="focus" aria-pressed="false" aria-label="Focus" title="Focus (dims everything else)" data-i="focus"></button>
    </div></div>
   <div id="status" role="status"></div>
   <div id="song"></div>
  </section>
 </main>
-<aside id="side" class="panel" aria-label="Podrobnosti">
- <label class="sw" id="followBox" hidden><span>Sledovat přehrávání<small>Text se mění s hudbou</small></span><input type="checkbox" id="spFollow"></label>
- <section id="nextBox" hidden><h2>Další ve frontě</h2><div id="spNext"></div></section>
- <section id="mediaBox" hidden><h2>O skladbě</h2><div id="media"></div></section>
- <section id="vbox" hidden><h2>Nalezené verze textu</h2><div id="versions"></div></section>
- <p id="foot">Parallels 4.2 (18. 12. 2026). Není to oficiální aplikace Spotify. Texty: LRCLIB, lyrics.ovh. Překlad: Google Translate, MyMemory. Obaly: Apple Music, Spotify. Odkazy: MusicBrainz, Wikidata.</p>
+<aside id="side" class="panel" aria-label="Details">
+ <label class="sw" id="followBox" hidden><span>Follow playback<small>Lyrics change with the music</small></span><input type="checkbox" id="spFollow"></label>
+ <section id="nextBox" hidden><h2>Next in queue</h2><div id="spNext"></div></section>
+ <section id="mediaBox" hidden><h2>About this song</h2><div id="media"></div></section>
+ <section id="vbox" hidden><h2>Lyrics versions found</h2><div id="versions"></div></section>
+ <p id="foot">Parallels 4.3 (18 December 2026). Not an official Spotify app. Lyrics: LRCLIB, lyrics.ovh. Translation: Google Translate, MyMemory. Covers: Apple Music, Spotify. Links: MusicBrainz, Wikidata.</p>
 </aside>
-<section id="player" aria-label="Přehrávač" hidden>
+<section id="player" aria-label="Player" hidden>
  <div id="plNow"></div>
- <div id="plMid"><div><button type="button" class="ico" id="plShuf" aria-label="Náhodné pořadí" title="Náhodné pořadí" data-i="shuf"></button><button type="button" class="ico" id="plPrev" aria-label="Předchozí skladba" data-i="prev"></button><button type="button" class="round" id="plPlay" data-i="play"></button><button type="button" class="ico" id="plNextB" aria-label="Další skladba" data-i="next"></button><button type="button" class="ico" id="plRep" data-i="rep"></button></div>
- <div id="plSeek"><span id="plPos">0:00</span><input type="range" id="plBar" min="0" max="1" value="0" aria-label="Pozice ve skladbě"><span id="plLen">0:00</span></div></div>
- <div id="plEnd"><button type="button" class="ico" id="plText" data-i="text"></button><button type="button" class="ico" id="plDev" aria-label="Zařízení" data-i="dev"></button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.500v-15L8 9zM15.500 8.500a4.500 4.500 0 0 1 0 7l1.300 1.600a6.500 6.500 0 0 0 0-10.200z"/></svg><input type="range" id="plVol" min="0" max="100" aria-label="Hlasitost"></div>
+ <div id="plMid"><div><button type="button" class="ico" id="plShuf" aria-label="Shuffle" title="Shuffle" data-i="shuf"></button><button type="button" class="ico" id="plPrev" aria-label="Previous song" data-i="prev"></button><button type="button" class="round" id="plPlay" data-i="play"></button><button type="button" class="ico" id="plNextB" aria-label="Next song" data-i="next"></button><button type="button" class="ico" id="plRep" data-i="rep"></button></div>
+ <div id="plSeek"><span id="plPos">0:00</span><input type="range" id="plBar" min="0" max="1" value="0" aria-label="Position in song"><span id="plLen">0:00</span></div></div>
+ <div id="plEnd"><button type="button" class="ico" id="plText" data-i="text"></button><button type="button" class="ico" id="plDev" aria-label="Devices" data-i="dev"></button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4.500v-15L8 9zM15.500 8.500a4.500 4.500 0 0 1 0 7l1.300 1.600a6.500 6.500 0 0 0 0-10.200z"/></svg><input type="range" id="plVol" min="0" max="100" aria-label="Volume"></div>
 </section>
 <div id="shade"></div><div id="toast" role="status"></div>
-<dialog id="menu" aria-labelledby="menuName"><h2 id="menuName"></h2><div id="menuList"></div><form method="dialog"><button class="pill">Zavřít</button></form></dialog>
-<dialog id="paste" aria-labelledby="pasteName"><h2 id="pasteName">Vložit vlastní text</h2><textarea id="own" rows="10" aria-label="Text skladby" placeholder="Text skladby v původním jazyce"></textarea><form method="dialog"><button class="pill">Zrušit</button><button type="button" class="pill hot" id="ownGo">Přeložit</button></form></dialog>
+<dialog id="menu" aria-labelledby="menuName"><h2 id="menuName"></h2><div id="menuList"></div><form method="dialog"><button class="pill">Close</button></form></dialog>
+<dialog id="paste" aria-labelledby="pasteName"><h2 id="pasteName">Paste lyrics</h2><textarea id="own" rows="10" aria-label="Lyrics" placeholder="Lyrics in the original language"></textarea><form method="dialog"><button class="pill">Cancel</button><button type="button" class="pill hot" id="ownGo">Translate</button></form></dialog>
 <script>
 const $=id=>document.getElementById(id);
 let run=0, items=[], blocked=false, lastErr='';
 addEventListener('securitypolicyviolation',()=>{blocked=true});
 const limit=ms=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
-const BLOCKED='Toto okno blokuje připojení k internetu (typicky náhled souboru v aplikaci Claude). Stáhněte soubor a otevřete ho dvojklikem v Safari nebo Chromu.';
+const BLOCKED='This window blocks internet access (typically a file preview in the Claude app). Download the file and open it in Safari or Chrome.';
 const cache=new Map();
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 const say=t=>{$('status').textContent=t};
-const langName=c=>{try{return new Intl.DisplayNames(['cs'],{type:'language'}).of(c)}catch{return c}};
+const langName=c=>{try{return new Intl.DisplayNames(['en'],{type:'language'}).of(c)}catch{return c}};
 
 async function getJSON(url,opt={},once=false){
  for(let n=0;;n++){
@@ -348,14 +348,14 @@ async function findSongs(title,artist){
  return out;
 }
 
-// Překladače v pořadí; když jeden selže, zkusí se další a ten funkční se použije i příště.
+// Translators in order; if one fails the next is tried, and the working one is kept.
 const G='https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t';
 const single=j=>({text:(j[0]||[]).map(s=>s[0]||'').join(''),lang:j[2]||''});
 const engines=[
  {name:'Google Translate',run:async q=>single(await getJSON(G,{method:'POST',body:new URLSearchParams({q})},true))},
  {name:'Google Translate',run:async q=>{const j=await getJSON('https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=auto&tl=en',{method:'POST',body:new URLSearchParams({q})},true);return {text:j[0][0],lang:j[0][1]}}},
  {name:'Google Translate',run:async q=>single(await getJSON(G+'&q='+encodeURIComponent(q),{},true))},
- {name:'MyMemory',run:async q=>{ // nejvýš 500 bajtů na dotaz
+ {name:'MyMemory',run:async q=>{ // at most 500 bytes per request
   const parts=[]; let cur='';
   for(const l of q.split('\n')){const n=cur?cur+'\n'+l:l; if(cur&&new Blob([n]).size>450){parts.push(cur);cur=l} else cur=n}
   parts.push(cur); const out=[]; let lang='';
@@ -371,12 +371,12 @@ async function gt(text){
  const errs=[];
  for(let k=0;k<engines.length;k++){
   const i=(engine+k)%engines.length;
-  try{const x=await engines[i].run(text); if(!x.text) throw new Error('prázdná odpověď'); engine=i; return x}
+  try{const x=await engines[i].run(text); if(!x.text) throw new Error('empty response'); engine=i; return x}
   catch(e){errs.push(e.message||String(e)); if(blocked) break}
  }
  lastErr=[...new Set(errs)].join(', '); throw new Error(lastErr);
 }
-// Překládá po blocích kvůli kontextu; pokud nesedí počet řádků, přeloží blok po řádcích.
+// Translates in blocks for context; if line counts differ, falls back to line by line.
 async function translate(text){
  if(cache.has(text)) return cache.get(text);
  const lines=text.split('\n').map(l=>l.trim()), res=lines.map(()=>''), full=lines.map((l,i)=>i).filter(i=>lines[i]);
@@ -399,13 +399,13 @@ async function translate(text){
  const out={lines:res,lang}; cache.set(text,out); return out;
 }
 
-// ---- Obal, video, Instagram ----
+// ---- Cover, video, Instagram ----
 const wait=ms=>new Promise(z=>setTimeout(z,ms));
 const bare=t=>norm((t||'').replace(/\s*[([].*$/,'').replace(/\s+-\s+.*$/,''))||norm(t);
 const lead=a=>(a||'').split(/\s*(?:,|;|\/|\bfeat\.?|\bft\.?|&)\s*/i)[0]||a;
 const same=(x,y)=>!!norm(x)&&norm(x)===norm(y);
 const sameArtist=(x,a)=>same(x,a)||same(lead(x),lead(a));
-// iTunes nepovoluje fetch z cizích stránek, proto načtení přes <script>.
+// iTunes doesn't allow cross-origin fetch, hence JSONP.
 function jsonp(url){return new Promise((ok,no)=>{
  const n='jp'+Math.random().toString(36).slice(2), el=document.createElement('script');
  const end=(f,v)=>{clearTimeout(t);el.remove();window[n]=()=>{};f(v)}, t=setTimeout(()=>end(no,'timeout'),9000);
@@ -424,7 +424,7 @@ async function findCover(it){
 }
 const wiki=p=>getJSON('https://www.wikidata.org/w/api.php?'+new URLSearchParams({format:'json',origin:'*',...p}));
 const claim=(e,p)=>{const c=(e?.claims?.[p]||[]).filter(c=>c.rank!=='deprecated'&&!c.qualifiers?.P582);return (c.find(c=>c.rank==='preferred')||c[0])?.mainsnak?.datavalue?.value};
-// Umělec se určuje podle konkrétní nahrávky, aby se nespletli jmenovci.
+// The artist is resolved from the recording so namesakes don't get mixed up.
 async function findLinks(it){
  const out={ig:'',video:''}, esc=t=>t.replace(/["\\]/g,' ');
  const mb='https://musicbrainz.org/ws/2/';
@@ -450,7 +450,7 @@ async function findLinks(it){
  }catch{}
  return out;
 }
-// ---- Ikony ----
+// ---- Icons ----
 const IC={focus:'M3 3h7v2.200H5.200V10H3zM14 3h7v7h-2.200V5.200H14zM3 14h2.200v4.800H10V21H3zM18.800 14H21v7h-7v-2.200h4.800zM8.500 8.500h7v7h-7z',play:'M7 4v16l13-8z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',next:'M5 4v16l11-8zM17 4h2.500v16H17z',prev:'M19 4v16L8 12zM4.500 4H7v16H4.500z',
  shuf:'M16 3l5 4-5 4V8.200h-2L6.700 18H3v-2.400h2.500L12.800 5.800H16zM3 5.800h3.700l2.600 3.500-1.500 2L5.500 8.200H3zM14 15.800l-2-2.700 1.500-2 1.700 2.300.8 2.200V13l5 4-5 4v-2.600h-2z',
  rep:'M17 2l4 4-4 4V7.200H6V12H3.600V4.800H17zM7 22l-4-4 4-4v2.800h11V12h2.400v7.200H7z',
@@ -475,7 +475,7 @@ const store=(k,v)=>{try{if(v===undefined) return localStorage.getItem(k); localS
 const fill=r=>r.style.setProperty('--p',(r.value-r.min)/(r.max-r.min)*100+'%');
 const body=document.body, center=$('center');
 
-// ---- Přechody mezi obrazovkami ----
+// ---- Navigation between views ----
 let cur='vHome'; const trail=[];
 function nav(v,back){
  if(v===cur) return; if(!back) trail.push(cur);
@@ -489,7 +489,7 @@ $('brand').onclick=()=>nav('vHome');
 const stuck=()=>{for(const v of ['vList','vSong']) $(v).classList.toggle('stuck',center.scrollTop>$(v).querySelector('.hero').offsetHeight-6)};
 center.addEventListener('scroll',stuck,{passive:true});
 
-// Barva záhlaví podle obalu
+// Header color from the cover
 let colorFor=''; const colors=new Map();
 async function color(src){
  colorFor=src||''; const set=c=>{for(const [k,v] of [['--hh',c?.[0]],['--hs',c?.[1]]]) v===undefined?center.style.removeProperty(k):center.style.setProperty(k,v)};
@@ -505,7 +505,7 @@ async function color(src){
  const c=await colors.get(src); if(colorFor===(src||'')) set(c);
 }
 
-// ---- Text skladby ----
+// ---- Lyrics ----
 let songSrc='', history=[]; try{history=JSON.parse(store('historie'))||[]}catch{}
 function skeleton(){const s=$('song');s.className='';s.replaceChildren(...Array.from({length:12},(_,i)=>{if(i%5===4) return el('div','gap');const r=el('div','row');r.style.setProperty('--i',i);for(const w of [50+i*17%45,45+i*23%50]){const c=el('div'),k=el('span','sk');k.style.width=w+'%';c.append(k);r.append(c)}r.lastChild.className='t';return r}))}
 function hero(title,artist,album,src){
@@ -519,7 +519,7 @@ function cover(src,alt){
 }
 function draw(text){
  const s=$('song'); s.className='';
- const h=el('div','row head'); h.append(el('span','','Originál'),el('span','t','Anglický překlad')); s.replaceChildren(h); let n=0;
+ const h=el('div','row head'); h.append(el('span','','Original'),el('span','t','English translation')); s.replaceChildren(h); let n=0;
  text.split('\n').forEach((l,i)=>{ if(!l.trim()) return s.append(el('div','gap'));
   const r=el('div','row'),a=el('div','',l.trim()),b=el('div','t'),k=el('span','sk'); a.dir='auto'; k.style.width=Math.min(94,30+l.trim().length*1.6)+'%'; b.append(k); b.dataset.n=i; r.style.setProperty('--i',Math.min(n++,30)); r.append(a,b); s.append(r)});
 }
@@ -535,10 +535,10 @@ async function show(item,id){
  side(item,id); draw(item.text); say('');
  try{
   const tr=await translate(item.text); if(id!==run) return;
-  if(tr.lang==='en'){$('song').classList.add('single');say('Tento text už je v angličtině. Pokud hledáte původní znění, zkuste jinou verzi v pravém panelu.');return}
+  if(tr.lang==='en'){$('song').classList.add('single');say('These lyrics are already in English. If you want the original wording, try another version in the right panel.');return}
   keep(()=>drawTr(tr));
  }catch{ if(id!==run) return; $('song').classList.add('single');
-  say(blocked?BLOCKED:'Žádný z překladačů neodpovídá ('+lastErr+').'); if(!blocked){$('status').append(el('br'),btn('pill','Zkusit překlad znovu',()=>show(item,++run)))} }
+  say(blocked?BLOCKED:'None of the translators responded ('+lastErr+').'); if(!blocked){$('status').append(el('br'),btn('pill','Retry translation',()=>show(item,++run)))} }
 }
 function listVersions(){
  $('vbox').hidden=items.length<2;
@@ -550,7 +550,7 @@ async function search(title,artist,track,quiet){
  hero(title,artist,track?.album,track?.src); skeleton();
  try{
   let found=[];
-  // U skladby ze Spotify známe album a délku, proto nejdřív přesná shoda.
+  // Spotify gives us album and length, so try an exact match first.
   if(track?.dur) try{
    const x=await getJSON('https://lrclib.net/api/get?'+new URLSearchParams({track_name:title,artist_name:artist,album_name:track.album,duration:Math.round(track.dur)}),{},true), text=textOf(x);
    if(text) found=[{title:x.trackName,artist:x.artistName,album:x.albumName,text,dur:x.duration}];
@@ -560,15 +560,15 @@ async function search(title,artist,track,quiet){
   if(id!==run) return;
   if(!found.length){
    setFocus(false); $('song').replaceChildren(); const it={title,artist,uri:track?.uri}; items=[]; spItem(it); side({...it,cover:track},id);
-   say('Text této skladby databáze nemají. Můžete ho najít jinde a vložit sem.'); $('status').append(el('br'));
-   const q=encodeURIComponent(title+' '+artist); $('status').append(btn('pill hot','Vložit text',()=>$('paste').showModal()));
+   say('No lyrics found for this song. You can find them elsewhere and paste them here.'); $('status').append(el('br'));
+   const q=encodeURIComponent(title+' '+artist); $('status').append(btn('pill hot','Paste lyrics',()=>$('paste').showModal()));
    $('status').lastChild.style.color='var(--on)';
-   for(const [n,u] of [['Hledat na Googlu','https://www.google.com/search?q='+q+'%20lyrics'],['Hledat na Genius','https://genius.com/search?q='+q]]){const a=el('a','pill',n);a.href=u;a.target='_blank';a.rel='noopener';$('status').append(a)}
+   for(const [n,u] of [['Search Google','https://www.google.com/search?q='+q+'%20lyrics'],['Search Genius','https://genius.com/search?q='+q]]){const a=el('a','pill',n);a.href=u;a.target='_blank';a.rel='noopener';$('status').append(a)}
    return;
   }
   if(track) Object.assign(found[0],{dur:track.dur||found[0].dur,cover:track.src?track:null,uri:track.uri});
   items=found; listVersions(); await show(items[0],id);
- }catch(e){ if(id===run){setFocus(false);$('song').replaceChildren();say(blocked?BLOCKED:'Databázi textů se nepodařilo načíst ('+lastErr+'). ');if(!blocked) $('status').append(el('br'),btn('pill','Zkusit znovu',()=>search(title,artist,track)))} }
+ }catch(e){ if(id===run){setFocus(false);$('song').replaceChildren();say(blocked?BLOCKED:'Couldn\'t load the lyrics database ('+lastErr+'). ');if(!blocked) $('status').append(el('br'),btn('pill','Try again',()=>search(title,artist,track)))} }
 }
 $('find').onsubmit=e=>{
  e.preventDefault(); const title=$('title').value.trim(), artist=$('artist').value.trim(); if(!title) return;
@@ -577,9 +577,9 @@ $('find').onsubmit=e=>{
 $('pasteBtn').onclick=()=>$('paste').showModal();
 $('ownGo').onclick=()=>{const text=$('own').value.replace(/\r/g,'').trim(); if(!text) return;
  $('paste').close(); follow(false); shown=''; const same=cur==='vSong'&&!items.length&&curItem;
- items=[]; listVersions(); const it={title:(same?curItem.title:$('title').value.trim())||'Vlastní text',artist:same?curItem.artist:$('artist').value.trim(),uri:same?curItem.uri:'',text}; nav('vSong'); show(it,++run); $('own').value=''};
+ items=[]; listVersions(); const it={title:(same?curItem.title:$('title').value.trim())||'Pasted lyrics',artist:same?curItem.artist:$('artist').value.trim(),uri:same?curItem.uri:'',text}; nav('vSong'); show(it,++run); $('own').value=''};
 
-// Pravý panel
+// Right panel
 function card(href,title,sub,icon,img){
  const a=el('a');a.href=href;a.target='_blank';a.rel='noopener';
  if(img){const w=el('div','th'),i=el('img');i.alt='';i.src=img;i.onerror=()=>w.remove();w.append(i);a.append(w)}
@@ -588,8 +588,8 @@ function card(href,title,sub,icon,img){
 function media(it,l){
  const who=lead(it.artist), q=encodeURIComponent(who+' '+it.title); $('mediaBox').hidden=false;
  $('media').replaceChildren(
-  l?.video?card('https://www.youtube.com/watch?v='+l.video,'Přehrát video','YouTube','video','https://i.ytimg.com/vi/'+l.video+'/mqdefault.jpg'):card('https://www.youtube.com/results?search_query='+q,'Vyhledat video','YouTube','video'),
-  ...(who?[l?.ig?card(l.ig,'@'+new URL(l.ig).pathname.replace(/\//g,''),'Instagram','at'):card('https://www.google.com/search?q='+encodeURIComponent(who+' instagram'),'Vyhledat profil','Instagram','at')]:[]));
+  l?.video?card('https://www.youtube.com/watch?v='+l.video,'Watch video','YouTube','video','https://i.ytimg.com/vi/'+l.video+'/mqdefault.jpg'):card('https://www.youtube.com/results?search_query='+q,'Find video','YouTube','video'),
+  ...(who?[l?.ig?card(l.ig,'@'+new URL(l.ig).pathname.replace(/\//g,''),'Instagram','at'):card('https://www.google.com/search?q='+encodeURIComponent(who+' instagram'),'Find profile','Instagram','at')]:[]));
 }
 const sideCache=new Map();
 function remember(it,src){history=[{title:it.title,artist:it.artist,src,uri:it.uri||''},...history.filter(h=>norm(h.title+h.artist)!==norm(it.title+it.artist))].slice(0,18);store('historie',JSON.stringify(history));if(cur==='vHome') drawHome()}
@@ -599,18 +599,18 @@ function side(it,id){
  if(!sideCache.has(key)) sideCache.set(key,{c:it.cover?.src?Promise.resolve(it.cover):findCover(it),l:findLinks(it).catch(()=>{sideCache.delete(key);return null})});
  const p=sideCache.get(key);
  p.c.then(c=>{ if(id!==run||!c) return; it.src=c.src; if(!it.dur&&c.dur&&!durEdited) setDur(c.dur);
-  cover(c.src,'Obal alba '+c.album); $('by').replaceChildren(el('b','',it.artist),[...(c.album?[c.album]:[]),...(c.year?[c.year]:[])].map(x=>' • '+x).join('')); if(it.text) remember(it,c.src)});
+  cover(c.src,'Album cover: '+c.album); $('by').replaceChildren(el('b','',it.artist),[...(c.album?[c.album]:[]),...(c.year?[c.year]:[])].map(x=>' • '+x).join('')); if(it.text) remember(it,c.src)});
  p.l.then(l=>{ if(id===run&&l) media(it,l) });
 }
 function drawHome(){
- const h=new Date().getHours(), box=$('home'); box.replaceChildren(el('h1','',h<5||h>=18?'Dobrý večer':h<10?'Dobré ráno':'Dobrý den'),el('p','','Najděte skladbu nahoře a text uvidíte v originále i v angličtině.'));
+ const h=new Date().getHours(), box=$('home'); box.replaceChildren(el('h1','',h<5||h>=18?'Good evening':h<10?'Good morning':'Good afternoon'),el('p','','Search for a song above to see its lyrics in the original and in English.'));
  const grid=(name,list)=>{if(!list.length) return;const g=el('div','cards');list.forEach((c,i)=>{const b=btn('card','',c.run);b.style.setProperty('--i',i);b.append(art(c.src,c.icon,c.grad?'grad':''),el('span','ttl cut',c.t),el('small','cut',c.s));g.append(b)});box.append(el('h2','',name),g)};
- grid('Naposledy otevřené texty',history.slice(0,12).map(x=>({t:x.title,s:x.artist,src:x.src,run:()=>{follow(false);shown=x.uri||'';$('title').value=x.title;$('artist').value=x.artist;search(x.title,x.artist,x.src||x.uri?{src:x.src,album:'',uri:x.uri}:null)}})));
- if(lists) grid('Vaše playlisty',lists.slice(0,12).map(p=>({t:p.name,s:plSub(p),src:p.images?.[0]?.url,icon:'queue',run:()=>openPl(p)})));
+ grid('Recently opened lyrics',history.slice(0,12).map(x=>({t:x.title,s:x.artist,src:x.src,run:()=>{follow(false);shown=x.uri||'';$('title').value=x.title;$('artist').value=x.artist;search(x.title,x.artist,x.src||x.uri?{src:x.src,album:'',uri:x.uri}:null)}})));
+ if(lists) grid('Your playlists',lists.slice(0,12).map(p=>({t:p.name,s:plSub(p),src:p.images?.[0]?.url,icon:'queue',run:()=>openPl(p)})));
 }
 
-// ---- Vzhled ----
-function setTheme(v){document.documentElement.dataset.theme=v;const d=v==='dark',n=d?'Světlý režim':'Tmavý režim';$('theme').innerHTML=svg(d?'sun':'moon');$('theme').title=n;$('theme').setAttribute('aria-label',n)}
+// ---- Appearance ----
+function setTheme(v){document.documentElement.dataset.theme=v;const d=v==='dark',n=d?'Light mode':'Dark mode';$('theme').innerHTML=svg(d?'sun':'moon');$('theme').title=n;$('theme').setAttribute('aria-label',n)}
 setTheme(store('rezim')||'dark');
 $('theme').onclick=()=>{const v=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(v);store('rezim',v)};
 function moveSeg(){const b=$('view').querySelector('[aria-pressed=true]'),i=$('view').querySelector('i');if(b?.offsetWidth){i.style.width=b.offsetWidth+'px';i.style.transform='translateX('+b.offsetLeft+'px)'}}
@@ -619,7 +619,7 @@ setView(store('zobrazeni')||(innerWidth<=820?'inter':'par'));
 for(const b of $('view').querySelectorAll('button')) b.onclick=()=>{keep(()=>setView(b.dataset.v));store('zobrazeni',b.dataset.v)};
 document.fonts?.ready.then(moveSeg);
 const small=()=>innerWidth<=820, mid=()=>innerWidth<=1240;
-// Na užších obrazovkách jsou postranní panely výsuvné.
+// On narrower screens the side panels are drawers.
 function drawers(which){
  body.classList.toggle('libopen',which==='lib'&&small()); if(mid()) body.classList.toggle('noside',which!=='side'); else if(!which) body.classList.toggle('noside',store('panel')==='0');
  body.classList.toggle('drawer',(which==='lib'&&small())||(which==='side'&&mid())); $('sideBtn').setAttribute('aria-pressed',!body.classList.contains('noside'));
@@ -631,20 +631,20 @@ body.classList.toggle('rail',store('lista')==='1'); drawers();
 let wide=innerWidth;
 addEventListener('resize',()=>{if(innerWidth===wide) return;wide=innerWidth;drawers();moveSeg();if(t>0&&cur==='vSong') place()});
 
-// ---- Velikost písma, soustředění, automatické posouvání ----
+// ---- Font size, focus, auto-scroll ----
 const inFocus=()=>body.classList.contains('focus');
 const applySize=v=>{$('size').value=v;fill($('size'));$('song').style.setProperty('--fs',v+'px')};
 const clock=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 var t=0, D=180, last=null, playing=false, durEdited=false, prev=0;
-// Rozsah posunu: od prvního řádku uprostřed okna po poslední řádek uprostřed okna.
+// Scroll range: first line centered to last line centered.
 function range(){const r=$('song').getBoundingClientRect(),c=center.getBoundingClientRect(),y=center.scrollTop-c.top-c.height/2;return [r.top+y,r.bottom+y]}
 function place(){const [a,b]=range(); center.scrollTop=a+(b-a)*t/D; last=center.scrollTop; $('pos').textContent=clock(t)}
-// Když uživatel posune text sám, čas se přizpůsobí jeho pozici.
+// When the user scrolls manually, the time follows their position.
 function adopt(){const y=center.scrollTop; if(last!==null&&Math.abs(y-last)<=2) return;
  const [a,b]=range(); t=y<=2?0:Math.min(1,Math.max(0,(y-a)/(b-a)))*D; last=y; $('pos').textContent=clock(t)}
 function keep(change){if(cur!=='vSong') return change(); adopt(); change(); if(t>0||playing) place(); else last=null}
 function setDur(v){t=t/D*v; D=v; $('dur').value=clock(v); $('pos').textContent=clock(t)}
-function playLabel(){$('play').innerHTML=svg(playing?'pause':'play');$('play').append(playing?'Pauza':'Posouvat')}
+function playLabel(){$('play').innerHTML=svg(playing?'pause':'play');$('play').append(playing?'Pause':'Scroll')}
 function stop(){playing=false;playLabel()}
 function frame(now){if(!playing) return; if(cur!=='vSong') return stop();
  adopt(); t=Math.min(D,t+(now-prev)/1000); prev=now; place(); if(t>=D) stop(); else requestAnimationFrame(frame)}
@@ -655,7 +655,7 @@ $('dur').onkeydown=e=>{if(e.key==='Enter') $('dur').blur()};
 $('size').oninput=()=>{const v=+$('size').value;keep(()=>applySize(v));store('velikost',v)};
 function setFocus(on){
  if(on===inFocus()) return; body.classList.toggle('focus',on); for(const e of [$('top'),$('lib'),$('side'),$('songHero'),$('acts')]) e.inert=on;
- $('focus').title=on?'Ukončit soustředění (Esc)':'Soustředění (ztmaví okolí)'; $('focus').setAttribute('aria-pressed',on); $('focus').blur();
+ $('focus').title=on?'Exit focus (Esc)':'Focus (dims everything else)'; $('focus').setAttribute('aria-pressed',on); $('focus').blur();
 }
 $('focus').onclick=()=>{drawers();setFocus(!inFocus())};
 $('shade').onclick=()=>inFocus()?setFocus(false):drawers();
@@ -693,9 +693,9 @@ async function login(id){
 }
 function logout(m){spSave(null);clearTimeout(spTimer);state=null;lastNow='';lists=null;me=null;body.classList.remove('playing');spUI();spSay(m||'')}
 async function api(method,path,query,body,again){
- if(!tok) throw new Error('nepřihlášeno');
+ if(!tok) throw new Error('not logged in');
  try{if(Date.now()>tok.exp) await renew()}
- catch(e){if(e.dead) logout('Přihlášení ke Spotify vypršelo, přihlaste se znovu.');throw e}
+ catch(e){if(e.dead) logout('Your Spotify session expired. Please log in again.');throw e}
  const r=await fetch('https://api.spotify.com/v1'+path+(query?'?'+new URLSearchParams(query):''),{method,signal:limit(15000),
   headers:{Authorization:'Bearer '+tok.access,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
  if(r.status===401&&!again){tok.exp=0;return api(method,path,query,body,true)}
@@ -704,19 +704,19 @@ async function api(method,path,query,body,again){
  const e=new Error(j?.error?.message||'HTTP '+r.status); e.status=r.status; e.reason=j?.error?.reason||''; e.after=+r.headers.get('Retry-After')||30; throw e;
 }
 function explain(e){
- if(e.status===429) return 'Spotify dočasně omezilo počet dotazů, zkuste to za chvíli.';
- if(e.status===404&&/device/i.test(e.reason+e.message)) return 'Spotify není nikde spuštěné. Otevřete aplikaci Spotify a zkuste to znovu.';
- if(e.status===403&&!fullScope()) return 'Na tohle zatím chybí oprávnění, přihlaste se ke Spotify znovu.';
- if(e.status===403) return 'Spotify tenhle příkaz teď nedovolí ('+e.message+').';
- return 'Spotify neodpovídá ('+e.message+').';
+ if(e.status===429) return 'Spotify is rate limiting requests. Try again in a moment.';
+ if(e.status===404&&/device/i.test(e.reason+e.message)) return 'Spotify isn\'t running anywhere. Open the Spotify app and try again.';
+ if(e.status===403&&!fullScope()) return 'Missing permission for this. Please log in to Spotify again.';
+ if(e.status===403) return 'Spotify doesn\'t allow this right now ('+e.message+').';
+ return 'Spotify isn\'t responding ('+e.message+').';
 }
 const act=async f=>{try{await f()}catch(e){if(tok) spSay(explain(e),true)}};
 
 
-// Stav přehrávače
+// Player state
 let spTimer, spBusy=false, state=null, stateAt=0, lastNow='', nextKey='', queueAt=0, dragging=false;
 const spArtist=x=>(x.artists||[]).map(a=>a.name).join(', ')||x.show?.name||'';
-// „Song - Remastered 2011“ a „(feat. X)“ v databázi textů většinou nejsou.
+// The lyrics database usually lacks "Song - Remastered 2011" and "(feat. X)".
 const spTitle=n=>n.replace(/\s*[([](?:feat|ft|with)\b[^)\]]*[)\]]/i,'').replace(/\s+-\s+.*\b(?:remaster(?:ed)?|version|mix|edit|live|mono|stereo)\b.*$/i,'').trim()||n;
 function spLoad(x,quiet){
  const title=spTitle(x.name), artist=x.artists?.[0]?.name||''; if(!quiet){drawers(); if(shown===x.uri&&curItem?.uri===x.uri) return nav('vSong')}
@@ -733,15 +733,15 @@ let nowKey='';
 function drawPlayer(){
  const x=state?.item, on=!!state?.is_playing;
  if(nowKey!==(x?.uri||'-')){ nowKey=x?.uri||'-';
-  const u=x?.external_urls?.spotify, a=el('a','cut',x?x.name:'Nic nehraje'), w=el('span'); if(/^https:\/\/open\.spotify\.com\//.test(u||'')){a.href=u;a.target='_blank';a.rel='noopener';a.title='Otevřít ve Spotify'}
-  w.append(a,el('small','cut',x?spArtist(x):'Spusťte hudbu ve Spotify')); $('plNow').replaceChildren(art(((i)=>i?.at(-2)||i?.at(-1))((x?.album||x?.show)?.images)?.url),w);
+  const u=x?.external_urls?.spotify, a=el('a','cut',x?x.name:'Nothing playing'), w=el('span'); if(/^https:\/\/open\.spotify\.com\//.test(u||'')){a.href=u;a.target='_blank';a.rel='noopener';a.title='Open in Spotify'}
+  w.append(a,el('small','cut',x?spArtist(x):'Start some music in Spotify')); $('plNow').replaceChildren(art(((i)=>i?.at(-2)||i?.at(-1))((x?.album||x?.show)?.images)?.url),w);
  }
- if($('plPlay').dataset.on!==String(on)){$('plPlay').dataset.on=on;$('plPlay').innerHTML=svg(on?'pause':'play')} $('plPlay').setAttribute('aria-label',on?'Pozastavit':'Přehrát');
+ if($('plPlay').dataset.on!==String(on)){$('plPlay').dataset.on=on;$('plPlay').innerHTML=svg(on?'pause':'play')} $('plPlay').setAttribute('aria-label',on?'Pause':'Play');
  body.classList.toggle('playing',on); $('plShuf').setAttribute('aria-pressed',!!state?.shuffle_state);
- const rp=state?.repeat_state||'off'; $('plRep').setAttribute('aria-pressed',rp!=='off'); $('plRep').title='Opakování: '+({off:'vypnuto',context:'celý seznam',track:'jedna skladba'}[rp]); $('plRep').setAttribute('aria-label',$('plRep').title);
+ const rp=state?.repeat_state||'off'; $('plRep').setAttribute('aria-pressed',rp!=='off'); $('plRep').title='Repeat: '+({off:'off',context:'whole list',track:'one song'}[rp]); $('plRep').setAttribute('aria-label',$('plRep').title);
  $('plBar').max=x?.duration_ms||1; $('plBar').disabled=!x; $('plLen').textContent=clock((x?.duration_ms||0)/1000); if(!x){$('plPos').textContent='0:00';$('plBar').value=0;fill($('plBar'))} tick();
  const d=state?.device; $('plVol').disabled=!d||d.supports_volume===false; if(d&&document.activeElement!==$('plVol')) $('plVol').value=d.volume_percent??50; fill($('plVol'));
- $('plDev').title=d?'Hraje na: '+d.name:'Zařízení'; mark(); textBtn();
+ $('plDev').title=d?'Playing on: '+d.name:'Devices'; mark(); textBtn();
 }
 async function drawNext(){
  queueAt=Date.now(); const j=await api('GET','/me/player/queue');
@@ -754,16 +754,16 @@ async function spPoll(){
  try{
   state=await api('GET','/me/player',{additional_types:'track,episode'}); stateAt=Date.now(); drawPlayer();
   const now=state?.item, changed=(now?.uri||'')!==lastNow; lastNow=now?.uri||'';
-  // Text se načte jen při změně skladby. Když si prohlížíte seznam, načte se na pozadí.
+  // Load lyrics only when the song changes; while browsing a list, do it in the background.
   if(changed&&now?.type==='track'&&$('spFollow').checked&&now.uri!==shown) spLoad(now,cur==='vList');
   if(changed||Date.now()-queueAt>30000) await drawNext();
   const left=state?.is_playing&&now?now.duration_ms-progress():1e9; if(left<5000) next=Math.max(800,left+600);
- }catch(e){next=e.status===429?e.after*1000:e.status===403?60000:15000; if(tok) spSay(e.status===403?'Spotify přístup odmítlo. Zkontrolujte, že máte Premium a že je váš účet v aplikaci povolený (User Management).':explain(e))}
+ }catch(e){next=e.status===429?e.after*1000:e.status===403?60000:15000; if(tok) spSay(e.status===403?'Spotify denied access. Check that you have Premium and that your account is allowed in the app\'s User Management.':explain(e))}
  spBusy=false; if(tok) spTimer=setTimeout(spPoll,next);
 }
 const soon=()=>{clearTimeout(spTimer);spTimer=setTimeout(spPoll,500)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) spPoll()});
-// Ovládání
+// Controls
 async function play(body){
  try{await api('PUT','/me/player/play',null,body)}
  catch(e){
@@ -792,16 +792,16 @@ function menu(name,list,empty){
 }
 $('plDev').onclick=()=>act(async()=>{
  const d=(await api('GET','/me/player/devices'))?.devices||[];
- menu('Kde přehrávat',d.filter(x=>x.id&&!x.is_restricted).map(x=>[x.name+(x.is_active?' (hraje tady)':''),async()=>{await api('PUT','/me/player',null,{device_ids:[x.id]});soon()}]),'Žádné zařízení není dostupné. Otevřete někde aplikaci Spotify.')});
+ menu('Play on',d.filter(x=>x.id&&!x.is_restricted).map(x=>[x.name+(x.is_active?' (playing here)':''),async()=>{await api('PUT','/me/player',null,{device_ids:[x.id]});soon()}]),'No devices available. Open the Spotify app somewhere.')});
 
 
-// Přepíná mezi textem hrající skladby a předchozí obrazovkou.
+// Toggles between the current song's lyrics and the previous view.
 const onText=()=>cur==='vSong'&&!!shown&&shown===state?.item?.uri;
-function textBtn(){const on=onText(),n=on?'Zavřít text':'Zobrazit text hrající skladby',b=$('plText');b.disabled=!on&&state?.item?.type!=='track';b.setAttribute('aria-pressed',on);b.title=n;b.setAttribute('aria-label',n)}
+function textBtn(){const on=onText(),n=on?'Close lyrics':'Show lyrics of the current song',b=$('plText');b.disabled=!on&&state?.item?.type!=='track';b.setAttribute('aria-pressed',on);b.title=n;b.setAttribute('aria-label',n)}
 $('plText').onclick=()=>{if(onText()) nav(trail.pop()||'vHome',true); else if(state?.item?.type==='track') spLoad(state.item)};
 
-// Akce se zobrazenou skladbou
-function likeLabel(it){const on=!!it?.liked,n=on?'Odebrat z oblíbených':'Uložit do oblíbených';$('aLike').innerHTML=svg(on?'full':'heart');$('aLike').setAttribute('aria-pressed',on);$('aLike').setAttribute('aria-label',n);$('aLike').title=n}
+// Actions for the displayed song
+function likeLabel(it){const on=!!it?.liked,n=on?'Remove from Liked Songs':'Save to Liked Songs';$('aLike').innerHTML=svg(on?'full':'heart');$('aLike').setAttribute('aria-pressed',on);$('aLike').setAttribute('aria-label',n);$('aLike').title=n}
 function spItem(it){
  curItem=it; $('acts').hidden=!tok||!it.artist||!fullScope(); likeLabel(it);
  if(!$('acts').hidden&&it.uri) api('GET','/me/library/contains',{uris:it.uri}).then(j=>{it.liked=!!j?.[0];if(curItem===it) likeLabel(it)}).catch(()=>{});
@@ -809,44 +809,44 @@ function spItem(it){
 async function uriOf(it){
  if(it.uri) return it.uri;
  const j=await api('GET','/search',{type:'track',limit:10,q:bare(it.title)+' '+lead(it.artist)}), c=(j?.tracks?.items||[]).filter(x=>x&&x.artists?.some(a=>sameArtist(a.name,it.artist))&&bare(x.name)===bare(it.title));
- const x=c.find(x=>same(x.name,it.title))||c[0]; if(!x){spSay('Tuhle skladbu jsem ve Spotify nenašel.',true);return ''}
+ const x=c.find(x=>same(x.name,it.title))||c[0]; if(!x){spSay('This song wasn\'t found on Spotify.',true);return ''}
  return it.uri=x.uri;
 }
 const withUri=f=>()=>act(async()=>{const it=curItem,u=it&&await uriOf(it);if(u) await f(u,it)});
 $('aPlay').onclick=withUri(async u=>{shown=u;await play({uris:[u]})});
-$('aQueue').onclick=withUri(async u=>{await api('POST','/me/player/queue',{uri:u});queueAt=0;soon();spSay('Přidáno do fronty.',true)});
+$('aQueue').onclick=withUri(async u=>{await api('POST','/me/player/queue',{uri:u});queueAt=0;soon();spSay('Added to queue.',true)});
 $('aLike').onclick=withUri(async(u,it)=>{
- if(it.liked===undefined){it.liked=!!(await api('GET','/me/library/contains',{uris:u}))?.[0]; if(it.liked){likeLabel(it);spSay('Skladba už v oblíbených je.',true);return}}
+ if(it.liked===undefined){it.liked=!!(await api('GET','/me/library/contains',{uris:u}))?.[0]; if(it.liked){likeLabel(it);spSay('Already in your Liked Songs.',true);return}}
  await api(it.liked?'DELETE':'PUT','/me/library',{uris:u}); it.liked=!it.liked; if(curItem===it) likeLabel(it);
 });
 $('aAdd').onclick=withUri(async(u,it)=>{
  await loadLists(); const own=lists.filter(p=>p.owner?.id===me||p.collaborative);
- menu('Přidat „'+it.title+'“ do playlistu',own.map(p=>[p.name,async()=>{await api('POST','/playlists/'+p.id+'/items',null,{uris:[u]});spSay('Přidáno do playlistu '+p.name+'.',true)}]),'Nemáte žádný vlastní playlist.');
+ menu('Add “'+it.title+'” to playlist',own.map(p=>[p.name,async()=>{await api('POST','/playlists/'+p.id+'/items',null,{uris:[u]});spSay('Added to '+p.name+'.',true)}]),'You don\'t have any playlists of your own.');
 });
 
 
-// ---- Knihovna a seznamy ----
+// ---- Library and lists ----
 let lists=null, me=null, viewNo=0, listSrc='', listPath='';
 async function loadLists(){
  if(lists) return; const out=[]; me=(await api('GET','/me'))?.id;
  for(let o=0;o<1000;o+=50){const j=await api('GET','/me/playlists',{limit:50,offset:o}); out.push(...(j?.items||[]).filter(Boolean)); if(!j?.next) break}
  lists=out;
 }
-const count=n=>n+(n===1?' skladba':n>1&&n<5?' skladby':' skladeb');
+const count=n=>n+(n===1?' song':' songs');
 const plCount=p=>(p.items||p.tracks)?.total, plSub=p=>[plCount(p)===undefined?'':count(plCount(p)),p.owner?.id===me?'':p.owner?.display_name].filter(Boolean).join(' • ');
 function item(title,sub,pic,open,playIt,uri){
  const d=el('div','it'), b=btn('','',open); b.title=title; b.append(pic,two(title,sub)); d.append(b); d.dataset.find=norm(title+' '+sub); if(uri) d.dataset.uri=uri;
- if(playIt){const p=btn('ico','',()=>act(playIt));p.innerHTML=svg('play');p.setAttribute('aria-label','Přehrát: '+title);d.append(p)} return d;
+ if(playIt){const p=btn('ico','',()=>act(playIt));p.innerHTML=svg('play');p.setAttribute('aria-label','Play: '+title);d.append(p)} return d;
 }
 const filt=(inp,sel)=>{const q=norm(inp.value);for(const e of document.querySelectorAll(sel)) e.hidden=!!q&&!e.dataset.find.includes(q)};
 $('libFilter').oninput=()=>filt($('libFilter'),'#libList .it'); $('listFilter').oninput=()=>filt($('listFilter'),'#rows [data-find]');
-const openPl=p=>openList({name:p.name||'Bez názvu',sub:plSub(p),path:'/playlists/'+p.id+'/items',context:p.uri,src:p.images?.[0]?.url});
+const openPl=p=>openList({name:p.name||'Untitled',sub:plSub(p),path:'/playlists/'+p.id+'/items',context:p.uri,src:p.images?.[0]?.url});
 async function drawLib(){
  const no=++viewNo, sp=(n,s,i,path)=>{const d=item(n,s,art('',i,'grad'),()=>openList({name:n,sub:s,path,icon:i}));d.dataset.path=path;return d};
- const fixed=[sp('Oblíbené skladby','Uložené ve Spotify','full','/me/tracks'),sp('Naposledy přehrávané','Posledních 50 skladeb','clock','/me/player/recently-played'),sp('Fronta','Co bude hrát dál','queue','/me/player/queue')];
- $('libList').replaceChildren(...fixed,el('p','','Načítám playlisty…'));
+ const fixed=[sp('Liked Songs','Saved on Spotify','full','/me/tracks'),sp('Recently played','Last 50 songs','clock','/me/player/recently-played'),sp('Queue','What plays next','queue','/me/player/queue')];
+ $('libList').replaceChildren(...fixed,el('p','','Loading playlists…'));
  try{await loadLists(); if(no!==viewNo) return;
-  $('libList').replaceChildren(...fixed,...lists.map(p=>{const d=item(p.name||'Bez názvu',plSub(p),art(p.images?.at(-1)?.url,'queue'),()=>openPl(p),()=>play({context_uri:p.uri}),p.uri);d.dataset.path='/playlists/'+p.id+'/items';return d}));
+  $('libList').replaceChildren(...fixed,...lists.map(p=>{const d=item(p.name||'Untitled',plSub(p),art(p.images?.at(-1)?.url,'queue'),()=>openPl(p),()=>play({context_uri:p.uri}),p.uri);d.dataset.path='/playlists/'+p.id+'/items';return d}));
   mark(); markOpen(); if(cur==='vHome') drawHome();
  }catch(e){if(no===viewNo) $('libList').lastChild.textContent=explain(e)}
 }
@@ -858,7 +858,7 @@ async function openList(L){
  const w=el('div'); w.append(el('h1','',L.name),el('p','',L.sub)); $('listHero').replaceChildren(art(L.src,L.icon||'queue','big'+(L.src?'':' grad')),w); $('listHero').classList.toggle('long',L.name.length>22);
  const from=i=>L.context?{context_uri:L.context,offset:{uri:songs[i].uri}}:{uris:songs.slice(i,i+50).filter(x=>!x.is_local).map(x=>x.uri)};
  $('listPlay').hidden=queue; $('listPlay').onclick=()=>act(async()=>{if(L.context) await play({context_uri:L.context}); else if(songs.length) await play(from(0))});
- const th=el('div','tr th'); for(const x of ['#','Název','Album','Délka']) th.append(el('span','',x)); th.firstChild.style.textAlign='center';
+ const th=el('div','tr th'); for(const x of ['#','Title','Album','Length']) th.append(el('span','',x)); th.firstChild.style.textAlign='center';
  box.replaceChildren(th,...Array.from({length:7},(_,i)=>{const r=el('div','tr');for(const x of [0,1,2,3]){const c=el('span'),k=el('span','sk');k.style.cssText='width:'+[50,70,60,80][x]+'%;margin:20px auto 20px 0';c.append(k);r.append(c)}return r}));
  const page=async offset=>{
   const j=await api('GET',L.path,queue?null:recent?{limit:50}:{limit:50,offset}); if(no!==listNo) return;
@@ -867,27 +867,27 @@ async function openList(L){
   box.append(...add.map((x,k)=>{
    const i=songs.push(x)-1, r=el('div','tr'), n=btn('num','',()=>act(async()=>{spLoad(x,true);await play(from(i))})), g=btn('go','',()=>spLoad(x)), eq=el('span','eq');
    r.style.setProperty('--i',Math.min(k,20)); r.dataset.uri=x.uri; r.dataset.find=norm(x.name+' '+spArtist(x)+' '+(x.album?.name||''));
-   eq.append(el('b'),el('b'),el('b')); n.append(el('span','',i+1),eq); n.insertAdjacentHTML('beforeend',svg('play')); n.setAttribute('aria-label','Přehrát: '+x.name); n.disabled=!!x.is_local||queue;
-   g.append(art(x.album?.images?.at(-1)?.url),two(x.name,spArtist(x))); g.title='Otevřít text'; r.append(n,g,el('span','cut',x.album?.name||''),el('span','',clock(x.duration_ms/1000))); return r}));
-  if(!songs.length) box.append(el('p','','Nic tu není.')); mark();
-  if(!queue&&!recent&&j?.next){const b=btn('pill','Načíst další',async()=>{b.disabled=true;try{await page(offset+50);b.remove()}catch(e){b.disabled=false;spSay(explain(e),true)}});box.append(b);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();b.click()}},{root:center,rootMargin:'300px'}).observe(b)}
+   eq.append(el('b'),el('b'),el('b')); n.append(el('span','',i+1),eq); n.insertAdjacentHTML('beforeend',svg('play')); n.setAttribute('aria-label','Play: '+x.name); n.disabled=!!x.is_local||queue;
+   g.append(art(x.album?.images?.at(-1)?.url),two(x.name,spArtist(x))); g.title='Open lyrics'; r.append(n,g,el('span','cut',x.album?.name||''),el('span','',clock(x.duration_ms/1000))); return r}));
+  if(!songs.length) box.append(el('p','','Nothing here.')); mark();
+  if(!queue&&!recent&&j?.next){const b=btn('pill','Load more',async()=>{b.disabled=true;try{await page(offset+50);b.remove()}catch(e){b.disabled=false;spSay(explain(e),true)}});box.append(b);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();b.click()}},{root:center,rootMargin:'300px'}).observe(b)}
   filt($('listFilter'),'#rows [data-find]');
  };
- try{await page(0)}catch(e){if(no===listNo) box.replaceChildren(el('p','',e.status===403||e.status===404?'Obsah tohoto playlistu Spotify cizím aplikacím nezpřístupňuje. Přehrát ho můžete tlačítkem nahoře.':explain(e)))}
+ try{await page(0)}catch(e){if(no===listNo) box.replaceChildren(el('p','',e.status===403||e.status===404?'Spotify doesn\'t share this playlist\'s contents with other apps. You can still play it with the button above.':explain(e)))}
 }
 
-// ---- Připojení ----
+// ---- Connection ----
 function spUI(){
  const on=!!tok, ok=on&&fullScope();
  $('join').hidden=ok; $('libFilter').hidden=$('libList').hidden=!ok; $('spMore').hidden=!on; $('player').hidden=!on; $('followBox').hidden=!on; if(!on) $('nextBox').hidden=true;
  $('spUri').textContent=spHere; $('spId').value=store('spotify-id')||''; $('spForm').hidden=on||!spWeb; $('spAgainBox').hidden=!on;
- $('joinName').textContent=on?'Přihlaste se ještě jednou':'Připojte svoje Spotify';
- $('joinWhy').textContent=on?'Knihovna a ovládání potřebují širší oprávnění, než jste povolil minule.':spWeb?'Uvidíte tu svoje playlisty a text se otevře sám podle toho, co hraje.':'Přihlášení ze souboru na disku Spotify nepovoluje. Otevřete stránku z webové adresy.';
+ $('joinName').textContent=on?'Log in once more':'Connect your Spotify';
+ $('joinWhy').textContent=on?'The library and playback controls need more permissions than you granted last time.':spWeb?'See your playlists here and let the lyrics follow whatever is playing.':'Spotify doesn\'t allow logging in from a file on your disk. Open the page from its web address.';
  if(curItem) spItem(curItem); if(on) drawPlayer(); if(ok) drawLib(); if(cur==='vHome') drawHome();
 }
 $('spF').onsubmit=e=>{e.preventDefault();login($('spId').value.trim())};
 $('spAgain').onclick=()=>login(tok.id);
-$('spMore').onclick=()=>menu('Spotify',[['Obnovit knihovnu',async()=>{lists=null;await drawLib()}],['Odpojit Spotify',async()=>logout('Spotify je odpojené.')]]);
+$('spMore').onclick=()=>menu('Spotify',[['Refresh library',async()=>{lists=null;await drawLib()}],['Disconnect Spotify',async()=>logout('Spotify disconnected.')]]);
 $('spFollow').checked=store('spotify-sledovat')!=='0';
 $('spFollow').onchange=()=>{store('spotify-sledovat',$('spFollow').checked?'1':'0');if($('spFollow').checked){lastNow='';spPoll()}};
 drawHome();
@@ -896,10 +896,10 @@ drawHome();
  if(p.has('state')&&(p.has('code')||p.has('error'))){
   window.history.replaceState(null,'',location.pathname);
   let l=null; try{l=JSON.parse(sessionStorage.getItem('spotify-login'));sessionStorage.removeItem('spotify-login')}catch{}
-  if(p.has('error')) msg='Přihlášení ke Spotify bylo zrušeno.';
-  else if(!l||l.state!==p.get('state')) msg='Přihlášení se nepodařilo ověřit, zkuste to znovu.';
+  if(p.has('error')) msg='Spotify login was cancelled.';
+  else if(!l||l.state!==p.get('state')) msg='Couldn\'t verify the login. Please try again.';
   else try{await spToken({grant_type:'authorization_code',code:p.get('code'),redirect_uri:spHere,client_id:l.id,code_verifier:l.verifier})}
-  catch(e){msg='Přihlášení ke Spotify selhalo ('+e.message+').'}
+  catch(e){msg='Spotify login failed ('+e.message+').'}
  }
  spUI(); if(msg) spSay(msg); spPoll();
 })();
