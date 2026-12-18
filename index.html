@@ -117,7 +117,7 @@ small{font-size:13px;color:var(--soft)}
 #dur{width:36px;border:0;border-bottom:1px solid var(--soft);background:none;text-align:center;padding:2px 0;color:var(--ink)}
 #status{padding:4px 28px 12px;color:var(--soft)}#status:empty{display:none}#status .pill{margin:8px 8px 0 0;color:var(--ink);text-decoration:none;display:inline-block}
 #song{padding:10px 20px 0;font-size:var(--fs,21px);line-height:1.35}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:.28em 8px;border-radius:8px;transition:background .15s;animation:line .45s both cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i)*22ms)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:.28em 8px;border-radius:8px;transition:background .15s;animation:line .45s backwards cubic-bezier(.2,.8,.2,1);animation-delay:calc(var(--i)*22ms)}
 @keyframes line{from{opacity:0;transform:translateY(12px)}}
 .row:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 .row>*{min-width:0;overflow-wrap:anywhere}
@@ -127,6 +127,11 @@ small{font-size:13px;color:var(--soft)}
 .head{font-size:13px;color:var(--soft);animation:none;padding-bottom:8px}.head:hover{background:none}.head>:first-child{font-weight:500;letter-spacing:0}
 .gap{height:1.3em}
 .inter .row{grid-template-columns:1fr;gap:0;padding:.36em 8px}.inter .row>.t{font-size:.82em}.inter .head{display:none}
+.tap{cursor:pointer}
+.row.tap{transition:background .15s,opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1);transform-origin:0 50%}
+.syncing .row.tap{opacity:.42}.syncing .row.past{opacity:.62}.syncing .row.tap:hover{opacity:.85}
+.syncing .row.cur{opacity:1!important;transform:scale(1.025)}.syncing .cur>.t{color:var(--accent)}
+.syncing #song{padding-bottom:45vh}
 .single .row{grid-template-columns:1fr}.single .t,.single .head{display:none}
 .sk{display:block;border-radius:6px;height:.8em;margin:.28em 0;background:linear-gradient(90deg,var(--up) 25%,var(--up2) 50%,var(--up) 75%);background-size:300% 100%;animation:sk 1.3s infinite linear}
 @keyframes sk{from{background-position:150% 0}to{background-position:-150% 0}}
@@ -288,7 +293,7 @@ dialog form{display:flex;gap:8px;justify-content:flex-end}
  <section id="nextBox" hidden><h2>Next in queue</h2><div id="spNext"></div></section>
  <section id="mediaBox" hidden><h2>About this song</h2><div id="media"></div></section>
  <section id="vbox" hidden><h2>Lyrics versions found</h2><div id="versions"></div></section>
- <p id="foot">Parallels 4.3 (18 December 2026). Not an official Spotify app. Lyrics: LRCLIB, lyrics.ovh. Translation: Google Translate, MyMemory. Covers: Apple Music, Spotify. Links: MusicBrainz, Wikidata.</p>
+ <p id="foot">Parallels 4.4 (18 December 2026). Not an official Spotify app. Lyrics: LRCLIB, lyrics.ovh. Translation: Google Translate, MyMemory. Covers: Apple Music, Spotify. Links: MusicBrainz, Wikidata.</p>
 </aside>
 <section id="player" aria-label="Player" hidden>
  <div id="plNow"></div>
@@ -325,21 +330,33 @@ async function getJSON(url,opt={},once=false){
 }
 const textOf=x=>(x.plainLyrics||(x.syncedLyrics||'').replace(/^(\[[^\]]*\]\s*)+/gm,'')).replace(/\r/g,'').trim();
 
+// Timestamps from LRCLIB, mapped onto the lines we display.
+function timed(x){
+ const raw=[]; for(const l of (x.syncedLyrics||'').split('\n')){const m=l.match(/^\s*((?:\[\d+:\d+(?:\.\d+)?\]\s*)+)(.*)$/); if(m) for(const k of m[1].matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)) raw.push([k[1]*60+ +k[2],m[2].trim()])}
+ raw.sort((a,b)=>a[0]-b[0]); const sung=raw.filter(l=>l[1]); let text=textOf(x); if(sung.length<3) return {text,times:null};
+ const plain=text.split('\n'), full=plain.map((l,i)=>i).filter(i=>plain[i].trim()), times={};
+ if(full.length===sung.length&&full.every((i,k)=>norm(plain[i])===norm(sung[k][1]))) full.forEach((i,k)=>{times[i]=sung[k][0]});
+ else{ // wording differs, so show the timed version
+  while(raw.length&&!raw[0][1]) raw.shift(); while(raw.length&&!raw.at(-1)[1]) raw.pop();
+  text=raw.map(l=>l[1]).join('\n'); raw.forEach((l,i)=>{if(l[1]) times[i]=l[0]});
+ }
+ return {text,times};
+}
 async function findSongs(title,artist){
  const base='https://lrclib.net/api/search?';
  const q=[getJSON(base+new URLSearchParams(artist?{track_name:title,artist_name:artist}:{track_name:title})),
           getJSON(base+new URLSearchParams({q:(title+' '+artist).trim()}))];
  const got=await Promise.allSettled(q);
- const nt=norm(title), na=norm(artist), seen=new Set(), out=[];
+ const nt=norm(title), na=norm(artist), out=[];
  for(const g of got) if(g.status==='fulfilled') for(const x of g.value){
   const text=textOf(x); if(!text||x.instrumental) continue;
   const key=norm(x.trackName)+'|'+norm(x.artistName)+'|'+norm(text).slice(0,80);
-  if(seen.has(key)) continue; seen.add(key);
+  const dup=out.find(o=>o.key===key); if(dup){if(!dup.times&&x.syncedLyrics) Object.assign(dup,timed(x),{dur:x.duration}); continue}
   const t=norm(x.trackName), a=norm(x.artistName);
   const score=(t===nt?4:t.startsWith(nt)?2:t.includes(nt)?1:0)+(na?(a===na?4:a.includes(na)?3:0):0);
-  out.push({title:x.trackName,artist:x.artistName,album:x.albumName,text,score,dur:x.duration});
+  out.push({title:x.trackName,artist:x.artistName,album:x.albumName,...timed(x),key,score,dur:x.duration});
  }
- out.sort((p,q)=>q.score-p.score);
+ out.sort((p,q)=>q.score-p.score||!!q.times-!!p.times);
  if(!out.length&&artist){
   try{const j=await getJSON('https://api.lyrics.ovh/v1/'+encodeURIComponent(artist)+'/'+encodeURIComponent(title));
    if(j.lyrics) out.push({title,artist,album:'lyrics.ovh',text:j.lyrics.replace(/\r/g,'').trim()});}catch{}
@@ -530,9 +547,9 @@ function drawTr(tr){
 async function show(item,id){
  hero(item.title,item.artist,item.album,item.cover?.src||(item.src??'')); $('tools').hidden=false; moveSeg();
  [...$('versions').children].forEach((b,i)=>b.setAttribute('aria-current',items[i]===item));
- stop(); t=0; last=null; durEdited=false; center.scrollTop=cur==='vSong'?0:center.scrollTop;
+ stop(); t=0; last=null; durEdited=false; setSync(null); center.scrollTop=cur==='vSong'?0:center.scrollTop;
  setDur(item.dur||Math.max(60,item.text.split('\n').filter(l=>l.trim()).length*4.5));
- side(item,id); draw(item.text); say('');
+ side(item,id); draw(item.text); setSync(item.times); say('');
  try{
   const tr=await translate(item.text); if(id!==run) return;
   if(tr.lang==='en'){$('song').classList.add('single');say('These lyrics are already in English. If you want the original wording, try another version in the right panel.');return}
@@ -546,17 +563,21 @@ function listVersions(){
 }
 async function search(title,artist,track,quiet){
  const id=++run; if(!quiet) nav('vSong'); if(cur==='vSong') center.scrollTop=0;
- stop(); $('tools').hidden=true; $('acts').hidden=true; $('vbox').hidden=true; $('mediaBox').hidden=true; say('');
+ stop(); setSync(null); $('tools').hidden=true; $('acts').hidden=true; $('vbox').hidden=true; $('mediaBox').hidden=true; say('');
  hero(title,artist,track?.album,track?.src); skeleton();
  try{
   let found=[];
   // Spotify gives us album and length, so try an exact match first.
   if(track?.dur) try{
    const x=await getJSON('https://lrclib.net/api/get?'+new URLSearchParams({track_name:title,artist_name:artist,album_name:track.album,duration:Math.round(track.dur)}),{},true), text=textOf(x);
-   if(text) found=[{title:x.trackName,artist:x.artistName,album:x.albumName,text,dur:x.duration}];
+   if(text) found=[{title:x.trackName,artist:x.artistName,album:x.albumName,...timed(x),dur:x.duration}];
   }catch{}
   if(id!==run) return;
-  if(!found.length) found=await findSongs(title,artist);
+  if(!found.length||(track?.dur&&!found[0].times)){
+   // Prefer a version with timestamps and the same length.
+   const more=await findSongs(title,artist).catch(e=>{if(!found.length) throw e;return []}), hit=track?.dur&&more.find(o=>o.times&&o.score>=7&&Math.abs(o.dur-track.dur)<=3);
+   found=hit?[hit,...more.filter(o=>o!==hit)]:[...found,...more.filter(o=>o.text!==found[0]?.text)];
+  }
   if(id!==run) return;
   if(!found.length){
    setFocus(false); $('song').replaceChildren(); const it={title,artist,uri:track?.uri}; items=[]; spItem(it); side({...it,cover:track},id);
@@ -637,18 +658,36 @@ const applySize=v=>{$('size').value=v;fill($('size'));$('song').style.setPropert
 const clock=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 var t=0, D=180, last=null, playing=false, durEdited=false, prev=0;
 // Scroll range: first line centered to last line centered.
+// Synced mode runs on its own clock, started by the user. It does not read the Spotify position.
+var sync=null, curLine=-1, holdUntil=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+function setSync(times){
+ curLine=-1; holdUntil=0; sync=times?[...$('song').querySelectorAll('[data-n]')].filter(b=>times[b.dataset.n]!==undefined).map(b=>({at:times[b.dataset.n],row:b.parentNode})):null;
+ $('vSong').classList.remove('syncing'); $('dur').disabled=!!sync; playLabel();
+ for(const [k,l] of (sync||[]).entries()){l.row.classList.add('tap'); l.row.onclick=()=>{if(!getSelection().toString()) jump(k)}}
+}
+function paint(force){
+ let k=-1; while(k+1<sync.length&&sync[k+1].at<=t+.15) k++;
+ $('pos').textContent=clock(t); if(k===curLine&&!force) return; curLine=k;
+ sync.forEach((l,i)=>{l.row.classList.toggle('cur',i===k);l.row.classList.toggle('past',i<k)});
+ if(performance.now()<holdUntil&&!force) return;
+ const a=(sync[k]||sync[0]).row.getBoundingClientRect(), c=center.getBoundingClientRect();
+ center.scrollTo({top:center.scrollTop+a.top+a.height/2-c.top-c.height*.45,behavior:still.matches?'auto':'smooth'});
+}
+function jump(k){if(!sync?.[k]) return; t=sync[k].at; holdUntil=0; if(!playing) $('play').click(); else prev=performance.now(); paint(true)}
+for(const e of ['wheel','touchmove']) center.addEventListener(e,()=>{holdUntil=performance.now()+3500},{passive:true});
 function range(){const r=$('song').getBoundingClientRect(),c=center.getBoundingClientRect(),y=center.scrollTop-c.top-c.height/2;return [r.top+y,r.bottom+y]}
-function place(){const [a,b]=range(); center.scrollTop=a+(b-a)*t/D; last=center.scrollTop; $('pos').textContent=clock(t)}
+function place(){if(sync) return paint(true); const [a,b]=range(); center.scrollTop=a+(b-a)*t/D; last=center.scrollTop; $('pos').textContent=clock(t)}
 // When the user scrolls manually, the time follows their position.
-function adopt(){const y=center.scrollTop; if(last!==null&&Math.abs(y-last)<=2) return;
+function adopt(){if(sync) return; const y=center.scrollTop; if(last!==null&&Math.abs(y-last)<=2) return;
  const [a,b]=range(); t=y<=2?0:Math.min(1,Math.max(0,(y-a)/(b-a)))*D; last=y; $('pos').textContent=clock(t)}
 function keep(change){if(cur!=='vSong') return change(); adopt(); change(); if(t>0||playing) place(); else last=null}
-function setDur(v){t=t/D*v; D=v; $('dur').value=clock(v); $('pos').textContent=clock(t)}
-function playLabel(){$('play').innerHTML=svg(playing?'pause':'play');$('play').append(playing?'Pause':'Scroll')}
+function setDur(v){if(!sync) t=t/D*v; D=v; $('dur').value=clock(v); $('pos').textContent=clock(t)}
+function playLabel(){$('play').innerHTML=svg(playing?'pause':'play');$('play').append(playing?'Pause':sync?'Sync':'Scroll');$('play').title=sync?'Start with the song (S), or click the line you hear':'Scroll evenly over the length of the song'}
 function stop(){playing=false;playLabel()}
 function frame(now){if(!playing) return; if(cur!=='vSong') return stop();
- adopt(); t=Math.min(D,t+(now-prev)/1000); prev=now; place(); if(t>=D) stop(); else requestAnimationFrame(frame)}
-$('play').onclick=()=>{if(playing) return stop(); adopt(); if(t>=D-0.5){t=0;place()} playing=true; prev=performance.now(); playLabel(); requestAnimationFrame(frame)};
+ adopt(); t=Math.min(D,t+(now-prev)/1000); prev=now; sync?paint():place(); if(t>=D) stop(); else requestAnimationFrame(frame)}
+$('play').onclick=()=>{if(playing) return stop(); if(sync){$('vSong').classList.add('syncing');if(!store('sync-tip')){store('sync-tip','1');spSay('Click the line you hear to align the lyrics with the music.')}} adopt(); if(t>=D-0.5){t=0;place()} playing=true; prev=performance.now(); playLabel(); requestAnimationFrame(frame)};
 $('dur').onchange=()=>{const m=$('dur').value.trim().match(/^(?:(\d+)[:.])?(\d+)$/), v=m?(+m[1]||0)*60+ +m[2]:0;
  if(v>=10){adopt();durEdited=true;setDur(v);if(t>0) place()} else $('dur').value=clock(D)};
 $('dur').onkeydown=e=>{if(e.key==='Enter') $('dur').blur()};
@@ -661,6 +700,8 @@ $('focus').onclick=()=>{drawers();setFocus(!inFocus())};
 $('shade').onclick=()=>inFocus()?setFocus(false):drawers();
 addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!document.querySelector('dialog[open]')){inFocus()?setFocus(false):body.classList.contains('drawer')&&drawers()}
+ else if(e.key.toLowerCase()==='s'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&cur==='vSong'&&!$('tools').hidden&&!e.target.closest('input,textarea,dialog')) $('play').click();
+ else if(sync&&cur==='vSong'&&(e.key==='ArrowUp'||e.key==='ArrowDown')&&$('vSong').classList.contains('syncing')&&!e.target.closest('input,textarea,dialog')){e.preventDefault();jump(Math.max(0,curLine+(e.key==='ArrowUp'?-1:1)))}
  else if(e.key===' '&&!e.target.closest('button,input,textarea,a,dialog')){e.preventDefault(); inFocus()||$('player').hidden?cur==='vSong'&&!$('tools').hidden&&$('play').click():$('plPlay').click()}
 });
 applySize(+store('velikost')||(small()?18:21)); playLabel();

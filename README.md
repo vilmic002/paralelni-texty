@@ -20,6 +20,7 @@ Spotify Premium is required. The login is stored only in your browser.
 
 | Version | Date | Change |
 |---|---|---|
+| 4.4 | 18 December 2026 | Timed lyrics running on their own clock, click a line to align |
 | 4.3 | 18 December 2026 | English interface |
 | 4.2 | 18 December 2026 | Black and green palette |
 | 4.1 | 18 December 2026 | Renamed to Parallels, fixed the lyrics button in the player |
