@@ -293,7 +293,7 @@ dialog form{display:flex;gap:8px;justify-content:flex-end}
  <section id="nextBox" hidden><h2>Next in queue</h2><div id="spNext"></div></section>
  <section id="mediaBox" hidden><h2>About this song</h2><div id="media"></div></section>
  <section id="vbox" hidden><h2>Lyrics versions found</h2><div id="versions"></div></section>
- <p id="foot">Parallels 4.4 (18 December 2026). Not an official Spotify app. Lyrics: LRCLIB, lyrics.ovh. Translation: Google Translate, MyMemory. Covers: Apple Music, Spotify. Links: MusicBrainz, Wikidata.</p>
+ <p id="foot">Parallels 4.5 (18 December 2026). Not an official Spotify app. Lyrics: LRCLIB, lyrics.ovh. Translation: Google Translate, MyMemory. Covers: Apple Music, Spotify. Links: MusicBrainz, Wikidata.</p>
 </aside>
 <section id="player" aria-label="Player" hidden>
  <div id="plNow"></div>
@@ -684,7 +684,8 @@ function paint(force){
  const a=(sync[k]||sync[0]).row.getBoundingClientRect(), c=center.getBoundingClientRect();
  center.scrollTo({top:center.scrollTop+a.top+a.height/2-c.top-c.height*.45,behavior:still.matches?'auto':'smooth'});
 }
-function jump(k){if(!sync?.[k]) return; t=sync[k].at; holdUntil=0; if(!playing) $('play').click(); else prev=performance.now(); paint(true)}
+// Clicking a line moves Spotify there too, when connected; the local clock covers the gap until Spotify answers.
+function jump(k){if(!sync?.[k]) return; t=sync[k].at; holdUntil=0; if(!playing) $('play').click(); else prev=performance.now(); paint(true); if(fullScope()) spJump(t)}
 for(const e of ['wheel','touchmove']) center.addEventListener(e,()=>{holdUntil=performance.now()+3500},{passive:true});
 function range(){const r=$('song').getBoundingClientRect(),c=center.getBoundingClientRect(),y=center.scrollTop-c.top-c.height/2;return [r.top+y,r.bottom+y]}
 function place(){if(sync) return paint(true); const [a,b]=range(); center.scrollTop=a+(b-a)*t/D; last=center.scrollTop; $('pos').textContent=clock(t)}
@@ -693,11 +694,11 @@ function adopt(){if(sync) return; const y=center.scrollTop; if(last!==null&&Math
  const [a,b]=range(); t=y<=2?0:Math.min(1,Math.max(0,(y-a)/(b-a)))*D; last=y; $('pos').textContent=clock(t)}
 function keep(change){if(cur!=='vSong') return change(); adopt(); change(); if(t>0||playing) place(); else last=null}
 function setDur(v){if(!sync) t=t/D*v; D=v; $('dur').value=clock(v); $('pos').textContent=clock(t)}
-function playLabel(){$('play').innerHTML=svg(playing?'pause':'play');$('play').append(playing?'Pause':sync?'Sync':'Scroll');$('play').title=sync?'Start with the song (S), or click the line you hear':'Scroll evenly over the length of the song'}
+function playLabel(){$('play').innerHTML=svg(playing?'pause':'play');$('play').append(playing?'Pause':sync?'Sync':'Scroll');$('play').title=sync?(fullScope()?'Start with the song (S), or click a line to play the song from there':'Start with the song (S), or click the line you hear'):'Scroll evenly over the length of the song'}
 function stop(){playing=false;playLabel()}
 function frame(now){if(!playing) return; if(cur!=='vSong') return stop();
  adopt(); t=Math.min(D,t+(now-prev)/1000); prev=now; sync?paint():place(); if(t>=D) stop(); else requestAnimationFrame(frame)}
-$('play').onclick=()=>{if(playing) return stop(); if(sync){$('vSong').classList.add('syncing');if(!store('sync-tip')){store('sync-tip','1');spSay('Click the line you hear to align the lyrics with the music.')}} adopt(); if(t>=D-0.5){t=0;place()} playing=true; prev=performance.now(); playLabel(); requestAnimationFrame(frame)};
+$('play').onclick=()=>{if(playing) return stop(); if(sync){$('vSong').classList.add('syncing');if(!store('sync-tip')){store('sync-tip','1');spSay(fullScope()?'Click any line to play the song on Spotify from there.':'Click the line you hear to align the lyrics with the music.')}} adopt(); if(t>=D-0.5){t=0;place()} playing=true; prev=performance.now(); playLabel(); requestAnimationFrame(frame)};
 $('dur').onchange=()=>{const m=$('dur').value.trim().match(/^(?:(\d+)[:.])?(\d+)$/), v=m?(+m[1]||0)*60+ +m[2]:0;
  if(v>=10){adopt();durEdited=true;setDur(v);if(t>0) place()} else $('dur').value=clock(D)};
 $('dur').onkeydown=e=>{if(e.key==='Enter') $('dur').blur()};
@@ -826,6 +827,15 @@ async function play(body){
  soon();
 }
 const cmd=(method,path,query)=>act(async()=>{await api(method,'/me/player/'+path,query);soon()});
+// Seek Spotify to a lyrics line (seconds); starts playback, or starts the displayed song if another one is on.
+// A short lead-in stays under paint()'s 0.15 s look-ahead, so the clicked line stays highlighted.
+const spJump=at=>act(async()=>{
+ const ms=Math.max(0,Math.round(at*1000-100));
+ if(spMatch()){
+  if(state.is_playing) await api('PUT','/me/player/seek',{position_ms:ms}); else await play({position_ms:ms});
+  state.progress_ms=ms; state.is_playing=true; stateAt=Date.now(); drawPlayer();
+ }else{const u=curItem&&await uriOf(curItem); if(!u) return; shown=u; await play({uris:[u],position_ms:ms})}
+ soon()});
 $('plPlay').onclick=()=>act(async()=>{
  const on=state?.is_playing; if(on){state.progress_ms=progress();await api('PUT','/me/player/pause')} else await play();
  if(state){state.is_playing=!on;stateAt=Date.now();drawPlayer()} soon()});
