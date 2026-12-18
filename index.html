@@ -549,7 +549,7 @@ async function show(item,id){
  [...$('versions').children].forEach((b,i)=>b.setAttribute('aria-current',items[i]===item));
  stop(); t=0; last=null; durEdited=false; setSync(null); center.scrollTop=cur==='vSong'?0:center.scrollTop;
  setDur(item.dur||Math.max(60,item.text.split('\n').filter(l=>l.trim()).length*4.5));
- side(item,id); draw(item.text); setSync(item.times); say('');
+ side(item,id); draw(item.text); setSync(item.times); spSync(); say('');
  try{
   const tr=await translate(item.text); if(id!==run) return;
   if(tr.lang==='en'){$('song').classList.add('single');say('These lyrics are already in English. If you want the original wording, try another version in the right panel.');return}
@@ -658,9 +658,19 @@ const applySize=v=>{$('size').value=v;fill($('size'));$('song').style.setPropert
 const clock=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
 var t=0, D=180, last=null, playing=false, durEdited=false, prev=0;
 // Scroll range: first line centered to last line centered.
-// Synced mode runs on its own clock, started by the user. It does not read the Spotify position.
+// Synced mode follows Spotify when these lyrics match; otherwise it runs on its own clock.
 var sync=null, curLine=-1, holdUntil=0;
 const still=matchMedia('(prefers-reduced-motion:reduce)');
+// True when the currently displayed lyrics belong to the active Spotify track.
+const spMatch=()=>!!(state?.item?.uri&&curItem?.uri===state.item.uri);
+function spSync(){
+ if(!spMatch()||cur!=='vSong') return;
+ t=progress()/1000;
+ if(state.is_playing){
+  if(!playing){if(sync)$('vSong').classList.add('syncing');playing=true;prev=performance.now();playLabel();requestAnimationFrame(frame)}
+ }else if(playing) stop();
+ sync?paint():place();
+}
 function setSync(times){
  curLine=-1; holdUntil=0; sync=times?[...$('song').querySelectorAll('[data-n]')].filter(b=>times[b.dataset.n]!==undefined).map(b=>({at:times[b.dataset.n],row:b.parentNode})):null;
  $('vSong').classList.remove('syncing'); $('dur').disabled=!!sync; playLabel();
@@ -766,7 +776,7 @@ function spLoad(x,quiet){
 }
 function follow(on){$('spFollow').checked=on}
 const progress=()=>!state?0:Math.min(state.item?.duration_ms||0,(state.progress_ms||0)+(state.is_playing?Date.now()-stateAt:0));
-function tick(){if(!state?.item||dragging) return; const p=progress(); $('plBar').value=p; fill($('plBar')); $('plPos').textContent=clock(p/1000)}
+function tick(){spSync();if(!state?.item||dragging) return; const p=progress(); $('plBar').value=p; fill($('plBar')); $('plPos').textContent=clock(p/1000)}
 setInterval(tick,1000);
 const mark=()=>{for(const e of document.querySelectorAll('#rows .tr[data-uri]')) e.classList.toggle('now',e.dataset.uri===state?.item?.uri);
  for(const e of document.querySelectorAll('#libList .it[data-uri]')) e.classList.toggle('now',e.dataset.uri===state?.context?.uri)};
