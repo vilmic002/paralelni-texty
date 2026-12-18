@@ -24,6 +24,59 @@ input,textarea{width:100%;margin-top:4px;padding:10px 12px;background:var(--pane
 form{display:grid;grid-template-columns:3fr 2fr auto;gap:12px;align-items:end}
 form button,form input{height:48px}
 #sp{margin-top:14px;font-size:15px;color:var(--soft)}
+.ico{display:inline-grid;place-items:center;width:38px;height:38px;padding:0!important;border-radius:50%;border-color:transparent;background:none}
+.ico svg{width:20px;height:20px;fill:currentColor}
+.ico[aria-pressed=true]{color:var(--accent)}
+.ico.big{background:var(--accent);color:var(--on)}
+#libBtn{font-size:15px;padding:7px 12px;margin-right:8px}
+#lib{position:fixed;z-index:8;left:0;top:0;bottom:0;width:300px;max-width:88vw;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 8px 8px 16px}
+.con #lib{bottom:84px}
+#libHead{display:flex;align-items:center;gap:6px;min-height:40px;padding-right:8px}
+#libHead h2{font-size:17px;line-height:1.25;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#libFilter{padding:8px 10px;font-size:15px;margin:10px 0;width:calc(100% - 8px)}
+#libList{flex:1;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:2px;padding:2px 6px 2px 0;font-size:15px}
+#libList p{color:var(--soft);margin:8px 4px}
+.it{display:flex;align-items:center;border-radius:8px}
+.it:hover,.it.on{background:var(--tint)}
+.it>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:6px}
+.it img,.it i{width:44px;height:44px;flex:none;border-radius:6px;object-fit:cover;background:var(--tint);display:grid;place-items:center;color:var(--accent)}
+.it i svg{width:20px;height:20px;fill:currentColor}
+.it span,#plNow span{min-width:0}
+.it b,.it small,#plNow a,#plNow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.it b{font-weight:500}.it.on b{color:var(--accent)}
+.it small,#plNow small{color:var(--soft);font-size:13px}
+#player{position:fixed;z-index:11;left:0;right:0;bottom:0;height:84px;background:var(--panel);border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:20px;align-items:center;padding:0 18px;font-size:15px}
+#plNow{display:flex;align-items:center;gap:12px;min-width:0}
+#plNow img{width:56px;height:56px;border-radius:6px;object-fit:cover}
+#plNow a{color:var(--ink);font-weight:500;text-decoration:none}#plNow a:hover{text-decoration:underline}
+#plMid{display:grid;justify-items:center;gap:2px}
+#plMid>div{display:flex;align-items:center;gap:8px}
+#plSeek{width:100%;color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+#player input{flex:1;min-width:0;width:100%;margin:0;padding:0;border:0;background:none;accent-color:var(--accent)}
+#plEnd{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+#plEnd input{max-width:110px}
+#acts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+#acts button{font-size:15px;padding:7px 12px}
+dialog{color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(380px,92vw)}
+dialog::backdrop{background:rgb(4 8 20/.5)}
+dialog h2{font-size:18px;margin:0 0 12px}
+#menuList{display:grid;gap:6px;max-height:55vh;overflow:auto;padding:3px;margin-bottom:12px}
+#menuList button{text-align:left}
+.con body,body.con{padding-bottom:84px}
+.con aside{max-height:calc(100vh - 124px)}
+@media (min-width:1100px){
+ body.lib{padding-left:300px}
+ .lib #tools{column-gap:10px}.lib #size{width:66px}.lib #play{min-width:0}
+ .lib #result{grid-template-columns:220px minmax(0,1fr);gap:28px}
+}
+@media (max-width:820px){
+ #player{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:0 10px;padding:6px 12px;align-content:center}
+ #plNow img{width:40px;height:40px}
+ #plMid{display:contents}#plMid>div:first-child{grid-column:2;grid-row:1;gap:2px}
+ #plSeek{grid-column:1/-1;grid-row:2}
+ #plEnd input,#plShuf,#plRep{display:none}
+ #plEnd{display:contents}#plDev{display:none}
+}
 #spOn{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
 #spOn label{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:15px}
 #spOn input{width:auto;margin:0;accent-color:var(--accent)}
@@ -106,7 +159,7 @@ footer{margin-top:28px;font-size:13px;color:var(--soft)}
 </style>
 </head>
 <body>
-<div class="bar"><b>Paralelní texty</b><button id="theme" type="button"></button></div>
+<div class="bar"><b>Paralelní texty</b><span><button id="libBtn" type="button" aria-expanded="false" hidden>Knihovna</button><button id="theme" type="button"></button></span></div>
 <main>
 <form id="f">
  <label>Název skladby<input id="title" required autocomplete="off" autofocus></label>
@@ -114,7 +167,8 @@ footer{margin-top:28px;font-size:13px;color:var(--soft)}
  <button class="main">Najít text</button>
 </form>
 <section id="sp" aria-label="Spotify">
- <div id="spOn" hidden><span id="spNow"></span><span id="spNext"></span><label><input type="checkbox" id="spFollow">Sledovat přehrávání</label><button type="button" id="spOut">Odpojit Spotify</button></div>
+ <div id="spOn" hidden><span id="spNext"></span><label><input type="checkbox" id="spFollow">Sledovat přehrávání</label></div>
+ <p id="spScope" hidden>Pro knihovnu a ovládání je potřeba se ke Spotify přihlásit znovu. <button type="button" id="spAgain">Přihlásit znovu</button></p>
  <details id="spSet"><summary>Připojit Spotify</summary>
   <p id="spFile" hidden>Spotify přihlášení ze souboru otevřeného z disku nepovoluje. Stránku otevřete z webové adresy.</p>
   <div id="spForm"><ol>
@@ -130,6 +184,7 @@ footer{margin-top:28px;font-size:13px;color:var(--soft)}
 <section id="result" hidden>
  <aside>
   <div id="top"><img id="cover" alt="" hidden><div><h1 id="name"></h1><p id="by"></p><p id="album"></p></div></div>
+  <div id="acts" hidden><button type="button" id="aPlay">Přehrát</button><button type="button" id="aQueue">Do fronty</button><button type="button" id="aLike">Uložit do oblíbených</button><button type="button" id="aAdd">Do playlistu</button></div>
   <div id="media"></div>
   <details id="vbox"><summary id="vsum"></summary><div id="versions"></div></details>
  </aside>
@@ -147,8 +202,21 @@ footer{margin-top:28px;font-size:13px;color:var(--soft)}
  <label style="margin-top:10px">Text skladby<textarea id="own" rows="8"></textarea></label>
  <button id="ownGo" type="button">Přeložit</button>
 </details>
-<footer>Verze 2.4 (18. 12. 2026). Texty: LRCLIB, lyrics.ovh. Strojový překlad: Google Translate, záložně MyMemory. Obaly: Apple Music, Spotify. Odkazy: MusicBrainz, Wikidata.</footer>
+<footer>Verze 3.0 (18. 12. 2026). Texty: LRCLIB, lyrics.ovh. Strojový překlad: Google Translate, záložně MyMemory. Obaly: Apple Music, Spotify. Odkazy: MusicBrainz, Wikidata.</footer>
 </main>
+<nav id="lib" aria-label="Knihovna Spotify" hidden>
+ <div id="libHead"><button type="button" class="ico" id="libBack" aria-label="Zpět na knihovnu" hidden></button><h2 id="libName">Knihovna</h2><button type="button" class="ico big" id="libPlay" aria-label="Přehrát celý seznam" hidden></button><button type="button" class="ico" id="libClose" aria-label="Skrýt knihovnu"></button></div>
+ <input id="libFilter" type="search" placeholder="Filtrovat" aria-label="Filtrovat seznam">
+ <div id="libList"></div>
+ <button type="button" id="spOut" style="margin:8px 8px 0 0;font-size:15px;padding:7px">Odpojit Spotify</button>
+</nav>
+<section id="player" aria-label="Přehrávač Spotify" hidden>
+ <div id="plNow"></div>
+ <div id="plMid"><div><button type="button" class="ico" id="plShuf" aria-label="Náhodné pořadí"></button><button type="button" class="ico" id="plPrev" aria-label="Předchozí skladba"></button><button type="button" class="ico big" id="plPlay" aria-label="Přehrát"></button><button type="button" class="ico" id="plNextB" aria-label="Další skladba"></button><button type="button" class="ico" id="plRep" aria-label="Opakování"></button></div>
+ <div id="plSeek"><span id="plPos">0:00</span><input type="range" id="plBar" min="0" max="1" value="0" aria-label="Pozice ve skladbě"><span id="plLen">0:00</span></div></div>
+ <div id="plEnd"><button type="button" id="plDev">Zařízení</button><input type="range" id="plVol" min="0" max="100" aria-label="Hlasitost"></div>
+</section>
+<dialog id="menu" aria-labelledby="menuName"><h2 id="menuName"></h2><div id="menuList"></div><form method="dialog" style="display:block"><button>Zavřít</button></form></dialog>
 <div id="shade"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -346,7 +414,7 @@ function media(it,l){
           :card('https://www.google.com/search?q='+encodeURIComponent(who+' instagram'),'Instagram','Vyhledat profil')]:[]));
 }
 function side(it,id){
- const img=$('cover'); img.hidden=true; img.removeAttribute('src'); media(it,null);
+ spItem(it); const img=$('cover'); img.hidden=true; img.removeAttribute('src'); media(it,null);
  if(!it.artist) return;
  const key=norm(it.artist)+'|'+norm(it.title);
  if(!sideCache.has(key)) sideCache.set(key,{c:it.cover?.src?Promise.resolve(it.cover):findCover(it),l:findLinks(it).catch(()=>{sideCache.delete(key);return null})});
@@ -409,7 +477,7 @@ $('dur').onkeydown=e=>{if(e.key==='Enter') $('dur').blur()};
 $('size').oninput=()=>{const v=+$('size').value;keep(()=>applySize(v));store('pismo',v)};
 function setFocus(on){
  document.body.classList.toggle('focus',on);
- for(const e of [document.querySelector('.bar'),$('f'),document.querySelector('aside'),$('paste'),document.querySelector('footer')]) e.inert=on;
+ for(const e of [document.querySelector('.bar'),$('f'),document.querySelector('aside'),$('paste'),document.querySelector('footer'),$('lib'),$('sp')]) e.inert=on;
  $('focus').textContent=on?'Ukončit':'Soustředění'; $('focus').setAttribute('aria-pressed',on); $('focus').blur();
 }
 $('focus').onclick=()=>setFocus(!inFocus()); $('shade').onclick=()=>setFocus(false);
@@ -441,7 +509,7 @@ async function search(title,artist,track){
     const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=n;$('links').append(a)}
    $('links').hidden=false; $('paste').open=true; return;
   }
-  if(track){found[0].dur=track.dur; found[0].cover=track}
+  if(track){found[0].dur=track.dur; found[0].cover=track; found[0].uri=track.uri}
   items=found; listVersions();
   const done=show(items[0],id);
   if(track) scrollTo({top:inFocus()?$('sheet').getBoundingClientRect().top+scrollY-8:0});
@@ -455,83 +523,241 @@ $('f').onsubmit=e=>{
 };
 
 // ---- Spotify ----
-var shown='';
+var shown='', curItem=null;
 const SP='https://accounts.spotify.com/', spHere=location.origin+location.pathname.replace(/index\.html$/,'');
 const spWeb=location.protocol==='https:'||location.hostname==='127.0.0.1';
-let tok=null, spTimer, spKey='', spBusy=false; try{tok=JSON.parse(localStorage.getItem('spotify'))}catch{}
+const SCOPES='user-read-playback-state user-read-currently-playing user-modify-playback-state user-read-recently-played user-library-read user-library-modify playlist-read-private playlist-read-collaborative playlist-modify-private playlist-modify-public';
+const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+const IC={play:'M7 4v16l13-8z',pause:'M6 4h4v16H6zM14 4h4v16h-4z',next:'M5 4v16l11-8zM17 4h2.5v16H17z',prev:'M19 4v16L8 12zM4.500 4H7v16H4.500z',
+ shuf:'M16 3l5 4-5 4V8.200h-2L6.700 18H3v-2.400h2.500L12.800 5.800H16zM3 5.800h3.700l2.600 3.500-1.500 2L5.500 8.200H3zM14 15.800l-2-2.700 1.500-2 1.700 2.300.800 2.200V13l5 4-5 4v-2.600h-2z',
+ rep:'M17 2l4 4-4 4V7.200H6V12H3.600V4.800H17zM7 22l-4-4 4-4v2.800h11V12h2.400v7.200H7z',heart:'M12 21l-8.500-8.300a5.300 5.300 0 0 1 7.500-7.500l1 1 1-1a5.300 5.300 0 0 1 7.500 7.500z',
+ clock:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v4.600l3.600 2.100-1 1.700L11 12.700V7z',list:'M3 5h18v2.300H3zM3 11h18v2.300H3zM3 17h12v2.300H3z',back:'M15.500 4l1.700 1.700L10.900 12l6.300 6.300-1.700 1.700L7.500 12z',close:'M6 4.500L4.500 6l6 6-6 6L6 19.500l6-6 6 6 1.500-1.500-6-6 6-6L18 4.500l-6 6z'};
+for(const [id,k] of [['libBack','back'],['libPlay','play'],['libClose','close'],['plShuf','shuf'],['plPrev','prev'],['plPlay','play'],['plNextB','next'],['plRep','rep']]) $(id).innerHTML=svg(IC[k]);
+
+let tok=null; try{tok=JSON.parse(localStorage.getItem('spotify'))}catch{}
 const spSave=v=>{tok=v;try{v?localStorage.setItem('spotify',JSON.stringify(v)):localStorage.removeItem('spotify')}catch{}};
-const spSay=m=>{$('spMsg').textContent=m;$('spMsg').hidden=!m};
+let sayTimer;
+const spSay=(m,short)=>{clearTimeout(sayTimer);$('spMsg').textContent=m;$('spMsg').hidden=!m;if(short) sayTimer=setTimeout(()=>spSay(''),6000)};
+const fullScope=()=>!!tok&&SCOPES.split(' ').every(x=>(tok.scope||'').split(' ').includes(x));
 const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const rnd=n=>b64(crypto.getRandomValues(new Uint8Array(n)));
 async function spToken(p){
  const r=await fetch(SP+'api/token',{method:'POST',body:new URLSearchParams(p),signal:limit(15000)});
  const j=await r.json().catch(()=>({}));
  if(!r.ok){const e=new Error(j.error_description||j.error||'HTTP '+r.status);e.dead=r.status===400||r.status===401;throw e}
- spSave({id:p.client_id,access:j.access_token,refresh:j.refresh_token||tok?.refresh,exp:Date.now()+(j.expires_in-60)*1000});
+ spSave({id:p.client_id,access:j.access_token,refresh:j.refresh_token||tok?.refresh,scope:j.scope||tok?.scope||'',exp:Date.now()+(j.expires_in-60)*1000});
 }
-$('spF').onsubmit=async e=>{
- e.preventDefault();
- const id=$('spId').value.trim(), verifier=rnd(48), state=rnd(16);
- store('spotify-id',id);
+let fresh=null;
+const renew=()=>fresh??=spToken({grant_type:'refresh_token',refresh_token:tok.refresh,client_id:tok.id}).finally(()=>{fresh=null});
+async function login(id){
+ const verifier=rnd(48), state=rnd(16); store('spotify-id',id);
  sessionStorage.setItem('spotify-login',JSON.stringify({id,verifier,state}));
  const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier)));
- location.href=SP+'authorize?'+new URLSearchParams({client_id:id,response_type:'code',redirect_uri:spHere,state,scope:'user-read-playback-state user-read-currently-playing',code_challenge_method:'S256',code_challenge:b64(hash)});
-};
-function spUI(){
- $('spOn').hidden=!tok; $('spSet').hidden=!!tok; $('spUri').textContent=spHere; $('spId').value=store('spotify-id')||'';
- $('spFile').hidden=spWeb; $('spForm').hidden=!spWeb;
+ location.href=SP+'authorize?'+new URLSearchParams({client_id:id,response_type:'code',redirect_uri:spHere,state,scope:SCOPES,code_challenge_method:'S256',code_challenge:b64(hash)});
 }
-const spArtist=x=>(x.artists||[]).map(a=>a.name).join(', ');
+function logout(m){spSave(null);clearTimeout(spTimer);state=null;lastNow='';lists=null;me=null;spUI();spSay(m||'')}
+async function api(method,path,query,body,again){
+ if(!tok) throw new Error('nepřihlášeno');
+ try{if(Date.now()>tok.exp) await renew()}
+ catch(e){if(e.dead) logout('Přihlášení ke Spotify vypršelo, přihlaste se znovu.');throw e}
+ const r=await fetch('https://api.spotify.com/v1'+path+(query?'?'+new URLSearchParams(query):''),{method,signal:limit(15000),
+  headers:{Authorization:'Bearer '+tok.access,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+ if(r.status===401&&!again){tok.exp=0;return api(method,path,query,body,true)}
+ const raw=await r.text(); let j=null; try{j=JSON.parse(raw)}catch{}
+ if(r.ok) return j;
+ const e=new Error(j?.error?.message||'HTTP '+r.status); e.status=r.status; e.reason=j?.error?.reason||''; e.after=+r.headers.get('Retry-After')||30; throw e;
+}
+function explain(e){
+ if(e.status===429) return 'Spotify dočasně omezilo počet dotazů, zkuste to za chvíli.';
+ if(e.status===404&&/device/i.test(e.reason+e.message)) return 'Spotify není nikde spuštěné. Otevřete aplikaci Spotify a zkuste to znovu.';
+ if(e.status===403&&!fullScope()) return 'Na tohle zatím chybí oprávnění, přihlaste se ke Spotify znovu.';
+ if(e.status===403) return 'Spotify tenhle příkaz teď nedovolí ('+e.message+').';
+ return 'Spotify neodpovídá ('+e.message+').';
+}
+const act=async f=>{try{await f()}catch(e){if(tok) spSay(explain(e),true)}};
+
+// Stav přehrávače
+let spTimer, spBusy=false, state=null, stateAt=0, lastNow='', nextKey='', queueAt=0, dragging=false;
+const spArtist=x=>(x.artists||[]).map(a=>a.name).join(', ')||x.show?.name||'';
 // „Song - Remastered 2011“ a „(feat. X)“ v databázi textů většinou nejsou.
 const spTitle=n=>n.replace(/\s*[([](?:feat|ft|with)\b[^)\]]*[)\]]/i,'').replace(/\s+-\s+.*\b(?:remaster(?:ed)?|version|mix|edit|live|mono|stereo)\b.*$/i,'').trim()||n;
 function spLoad(x){
  shown=x.uri; const title=spTitle(x.name), artist=x.artists?.[0]?.name||'';
  $('title').value=title; $('artist').value=artist;
- search(title,artist,{src:x.album?.images?.[0]?.url||'',album:x.album?.name||'',year:(x.album?.release_date||'').slice(0,4),dur:x.duration_ms/1000});
+ search(title,artist,{src:x.album?.images?.[0]?.url||'',album:x.album?.name||'',year:(x.album?.release_date||'').slice(0,4),dur:x.duration_ms/1000,uri:x.is_local?'':x.uri});
 }
-function spDraw(now,queue){
- const n=$('spNow'); n.textContent=now?'Hraje: ':'Ve Spotify teď nic nehraje.';
- if(now){const u=now.external_urls?.spotify, a=document.createElement(/^https:\/\/open\.spotify\.com\//.test(u||'')?'a':'span');
-  if(a.tagName==='A'){a.href=u;a.target='_blank';a.rel='noopener'} a.textContent=now.name+(now.artists?' – '+spArtist(now):''); n.append(a)}
- const up=now?queue.filter(x=>x.type==='track').slice(0,3):[];
+const progress=()=>!state?0:Math.min(state.item?.duration_ms||0,(state.progress_ms||0)+(state.is_playing?Date.now()-stateAt:0));
+function tick(){if(!state?.item||dragging) return; const p=progress(); $('plBar').value=p; $('plPos').textContent=clock(p/1000)}
+setInterval(tick,1000);
+function drawPlayer(){
+ const x=state?.item, n=$('plNow'); n.replaceChildren();
+ if(x){
+  const src=(x.album||x.show)?.images?.at(-1)?.url; if(src){const i=document.createElement('img');i.alt='';i.src=src;n.append(i)}
+  const w=document.createElement('span'), a=document.createElement('a'), m=document.createElement('small'), u=x.external_urls?.spotify;
+  if(/^https:\/\/open\.spotify\.com\//.test(u||'')){a.href=u;a.target='_blank';a.rel='noopener'} a.textContent=x.name; m.textContent=spArtist(x); w.append(a,m); n.append(w);
+ } else {const m=document.createElement('small');m.textContent='Ve Spotify teď nic nehraje.';n.append(m)}
+ const on=!!state?.is_playing; $('plPlay').innerHTML=svg(on?IC.pause:IC.play); $('plPlay').setAttribute('aria-label',on?'Pozastavit':'Přehrát');
+ $('plShuf').setAttribute('aria-pressed',!!state?.shuffle_state);
+ const rp=state?.repeat_state||'off'; $('plRep').setAttribute('aria-pressed',rp!=='off'); $('plRep').title=$('plRep').ariaLabel='Opakování: '+({off:'vypnuto',context:'celý seznam',track:'jedna skladba'}[rp]);
+ $('plBar').max=x?.duration_ms||1; $('plBar').disabled=!x; $('plLen').textContent=clock((x?.duration_ms||0)/1000); $('plPos').textContent='0:00'; $('plBar').value=0; tick();
+ const d=state?.device; $('plVol').disabled=!d||d.supports_volume===false; if(d&&document.activeElement!==$('plVol')) $('plVol').value=d.volume_percent??50;
+ $('plDev').textContent=d?.name||'Zařízení';
+ for(const e of document.querySelectorAll('#libList .it')) e.classList.toggle('on',!!x&&e.dataset.uri===x.uri);
+}
+async function drawNext(){
+ queueAt=Date.now(); const j=await api('GET','/me/player/queue');
+ const up=(j?.queue||[]).filter(x=>x.type==='track').slice(0,3), key=up.map(x=>x.uri).join(); if(key===nextKey) return; nextKey=key;
  $('spNext').replaceChildren(...(up.length?['Další:']:[]),...up.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.name+' – '+spArtist(x);b.onclick=()=>spLoad(x);return b}));
 }
 async function spPoll(){
  clearTimeout(spTimer); if(!tok||spBusy||document.hidden) return;
  spBusy=true; let next=5000;
  try{
-  if(Date.now()>tok.exp) await spToken({grant_type:'refresh_token',refresh_token:tok.refresh,client_id:tok.id});
-  const r=await fetch('https://api.spotify.com/v1/me/player/queue',{headers:{Authorization:'Bearer '+tok.access},signal:limit(15000)});
-  if(r.status===401){tok.exp=0;next=1000}
-  else if(r.status===429){next=(+r.headers.get('Retry-After')||30)*1000;spSay('Spotify dočasně omezilo počet dotazů, zkusím to znovu za chvíli.')}
-  else if(r.status===403){next=60000;spSay('Spotify přístup odmítlo. Zkontrolujte, že máte Premium a že je váš účet v aplikaci povolený (User Management).')}
-  else if(!r.ok&&r.status!==204) throw new Error('HTTP '+r.status);
-  else{
-   const j=r.status===204?{}:await r.json(), now=j.currently_playing||null, queue=j.queue||[]; spSay('');
-   const key=[now,...queue.slice(0,6)].map(x=>x?.uri).join(); if(key!==spKey||!key){spKey=key;spDraw(now,queue)}
-   if($('spFollow').checked&&now?.type==='track'&&now.uri!==shown) spLoad(now);
-  }
- }catch(e){
-  if(e.dead){spSave(null);spUI();$('spSet').open=true;spSay('Přihlášení ke Spotify vypršelo, přihlaste se znovu.')}
-  else{next=15000;spSay('Spotify neodpovídá ('+(e.message||e)+'), zkouším to dál.')}
- }
+  state=await api('GET','/me/player',{additional_types:'track,episode'}); stateAt=Date.now(); drawPlayer();
+  const now=state?.item, changed=(now?.uri||'')!==lastNow; lastNow=now?.uri||'';
+  // Text se načte jen při změně skladby, takže si mezitím můžete otevřít jiný.
+  if(changed&&now?.type==='track'&&$('spFollow').checked&&now.uri!==shown) spLoad(now);
+  if(changed||Date.now()-queueAt>30000) await drawNext();
+  if(/^Spotify (neodp|dočasně)/.test($('spMsg').textContent)) spSay('');
+  const left=state?.is_playing&&now?now.duration_ms-progress():1e9; if(left<5000) next=Math.max(800,left+600);
+ }catch(e){next=e.status===429?e.after*1000:e.status===403?60000:15000; if(tok) spSay(e.status===403?'Spotify přístup odmítlo. Zkontrolujte, že máte Premium a že je váš účet v aplikaci povolený (User Management).':explain(e))}
  spBusy=false; if(tok) spTimer=setTimeout(spPoll,next);
 }
+const soon=()=>{clearTimeout(spTimer);spTimer=setTimeout(spPoll,500)};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden) spPoll()});
+
+// Ovládání
+async function play(body){
+ try{await api('PUT','/me/player/play',null,body)}
+ catch(e){
+  if(e.status!==404) throw e;
+  const d=((await api('GET','/me/player/devices'))?.devices||[]).filter(d=>d.id&&!d.is_restricted);
+  if(!d.length) throw e;
+  await api('PUT','/me/player/play',{device_id:(d.find(x=>x.type==='Computer')||d[0]).id},body);
+ }
+ soon();
+}
+const cmd=(method,path,query)=>act(async()=>{await api(method,'/me/player/'+path,query);soon()});
+$('plPlay').onclick=()=>act(async()=>{
+ const on=state?.is_playing; if(on){state.progress_ms=progress();await api('PUT','/me/player/pause')} else await play();
+ if(state){state.is_playing=!on;stateAt=Date.now();drawPlayer()} soon()});
+$('plNextB').onclick=()=>cmd('POST','next'); $('plPrev').onclick=()=>cmd('POST','previous');
+$('plShuf').onclick=()=>cmd('PUT','shuffle',{state:!state?.shuffle_state});
+$('plRep').onclick=()=>cmd('PUT','repeat',{state:{off:'context',context:'track',track:'off'}[state?.repeat_state||'off']});
+$('plBar').oninput=()=>{dragging=true;$('plPos').textContent=clock($('plBar').value/1000)};
+$('plBar').onchange=()=>{dragging=false;const v=+$('plBar').value;if(state){state.progress_ms=v;stateAt=Date.now()}cmd('PUT','seek',{position_ms:v})};
+$('plVol').onchange=()=>cmd('PUT','volume',{volume_percent:$('plVol').value});
+function menu(name,list,empty){
+ $('menuName').textContent=name;
+ $('menuList').replaceChildren(...list.map(([t,run])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{$('menu').close();act(run)};return b}));
+ if(!list.length) $('menuList').textContent=empty; $('menu').showModal();
+}
+$('plDev').onclick=()=>act(async()=>{
+ const d=(await api('GET','/me/player/devices'))?.devices||[];
+ menu('Kde přehrávat',d.filter(x=>x.id&&!x.is_restricted).map(x=>[x.name+(x.is_active?' (hraje tady)':''),async()=>{await api('PUT','/me/player',null,{device_ids:[x.id]});soon()}]),'Žádné zařízení není dostupné. Otevřete někde aplikaci Spotify.')});
+
+// Akce se zobrazenou skladbou
+function likeLabel(it){$('aLike').textContent=it?.liked?'Odebrat z oblíbených':'Uložit do oblíbených'}
+function spItem(it){
+ curItem=it; $('acts').hidden=!tok||!it.artist||!fullScope(); likeLabel(it);
+ if(!$('acts').hidden&&it.uri) api('GET','/me/library/contains',{uris:it.uri}).then(j=>{it.liked=!!j?.[0];if(curItem===it) likeLabel(it)}).catch(()=>{});
+}
+async function uriOf(it){
+ if(it.uri) return it.uri;
+ const j=await api('GET','/search',{type:'track',limit:10,q:bare(it.title)+' '+lead(it.artist)}), c=(j?.tracks?.items||[]).filter(x=>x&&x.artists?.some(a=>sameArtist(a.name,it.artist))&&bare(x.name)===bare(it.title));
+ const x=c.find(x=>same(x.name,it.title))||c[0]; if(!x){spSay('Tuhle skladbu jsem ve Spotify nenašel.',true);return ''}
+ return it.uri=x.uri;
+}
+const withUri=f=>()=>act(async()=>{const it=curItem,u=it&&await uriOf(it);if(u) await f(u,it)});
+$('aPlay').onclick=withUri(async u=>{shown=u;await play({uris:[u]})});
+$('aQueue').onclick=withUri(async u=>{await api('POST','/me/player/queue',{uri:u});queueAt=0;soon();spSay('Přidáno do fronty.',true)});
+$('aLike').onclick=withUri(async(u,it)=>{
+ if(it.liked===undefined){it.liked=!!(await api('GET','/me/library/contains',{uris:u}))?.[0]; if(it.liked){likeLabel(it);spSay('Skladba už v oblíbených je.',true);return}}
+ await api(it.liked?'DELETE':'PUT','/me/library',{uris:u}); it.liked=!it.liked; if(curItem===it) likeLabel(it);
+});
+$('aAdd').onclick=withUri(async(u,it)=>{
+ await loadLists(); const own=lists.filter(p=>p.owner?.id===me||p.collaborative);
+ menu('Přidat „'+it.title+'“ do playlistu',own.map(p=>[p.name,async()=>{await api('POST','/playlists/'+p.id+'/items',null,{uris:[u]});spSay('Přidáno do playlistu '+p.name+'.',true)}]),'Nemáte žádný vlastní playlist.');
+});
+
+// Knihovna
+let lists=null, me=null, view=null, viewNo=0;
+async function loadLists(){
+ if(lists) return; const out=[];
+ me=(await api('GET','/me'))?.id;
+ for(let o=0;o<1000;o+=50){const j=await api('GET','/me/playlists',{limit:50,offset:o}); out.push(...(j?.items||[]).filter(Boolean)); if(!j?.next) break}
+ lists=out;
+}
+function row(title,sub,img,icon,open,playIt,uri){
+ const d=document.createElement('div'),b=document.createElement('button'),w=document.createElement('span'),t=document.createElement('b'),m=document.createElement('small');
+ d.className='it'; d.dataset.find=norm(title+' '+sub); if(uri){d.dataset.uri=uri; if(uri===state?.item?.uri) d.classList.add('on')}
+ b.type='button'; t.textContent=title; m.textContent=sub; w.append(t,m);
+ if(img){const i=document.createElement('img');i.alt='';i.loading='lazy';i.src=img;b.append(i)} else if(icon){const i=document.createElement('i');i.innerHTML=svg(IC[icon]);b.append(i)}
+ b.append(w); b.onclick=open; d.append(b);
+ if(playIt){const p=document.createElement('button');p.type='button';p.className='ico';p.setAttribute('aria-label','Přehrát: '+title);p.innerHTML=svg(IC.play);p.onclick=()=>act(playIt);d.append(p)}
+ return d;
+}
+const note=t=>{const p=document.createElement('p');p.textContent=t;return p};
+const narrow=()=>innerWidth<1100;
+function filter(){const q=norm($('libFilter').value);for(const e of document.querySelectorAll('#libList .it')) e.hidden=!!q&&!e.dataset.find.includes(q)}
+$('libFilter').oninput=filter;
+function head(name,back,playAll){$('libName').textContent=name;$('libBack').hidden=!back;$('libPlay').hidden=!playAll;$('libPlay').onclick=playAll?()=>act(playAll):null;$('libFilter').value='';$('libList').scrollTop=0}
+const failNote=e=>note(e.status===403||e.status===404?'Obsah tohoto seznamu Spotify cizím aplikacím nezpřístupňuje. Přehrát ho můžete tlačítkem nahoře.':explain(e));
+async function home(){
+ const no=++viewNo; view=null; head('Knihovna');
+ if(!fullScope()){$('libList').replaceChildren(note('Nejdřív se ke Spotify přihlaste znovu, tlačítko je pod hledáním.'));return}
+ const fixed=[row('Oblíbené skladby','Uložené skladby',null,'heart',()=>openList('Oblíbené skladby','/me/tracks')),
+  row('Naposledy přehrávané','Posledních 50 skladeb',null,'clock',()=>openList('Naposledy přehrávané','/me/player/recently-played')),
+  row('Fronta','Co bude hrát dál',null,'list',()=>openList('Fronta','/me/player/queue'))];
+ $('libList').replaceChildren(...fixed,note('Načítám playlisty…'));
+ try{await loadLists(); if(no!==viewNo) return;
+  $('libList').replaceChildren(...fixed,...lists.map(p=>{const n=(p.items||p.tracks)?.total;
+   return row(p.name||'Bez názvu',[n===undefined?'':'Skladeb: '+n,p.owner?.id===me?'':p.owner?.display_name].filter(Boolean).join(', '),p.images?.at(-1)?.url,'list',()=>openList(p.name,'/playlists/'+p.id+'/items',p.uri),()=>play({context_uri:p.uri}))})); filter();
+ }catch(e){if(no===viewNo) $('libList').replaceChildren(...fixed,note(explain(e)))}
+}
+async function openList(name,path,context){
+ const no=++viewNo, songs=[], queue=path.endsWith('/queue'), recent=path.endsWith('recently-played'); view=path;
+ const from=i=>context?{context_uri:context,offset:{uri:songs[i].uri}}:{uris:songs.slice(i,i+50).filter(x=>!x.is_local).map(x=>x.uri)};
+ head(name,true,queue?null:()=>context?play({context_uri:context}):songs.length?play(from(0)):null);
+ const box=$('libList'); box.replaceChildren(note('Načítám…'));
+ const page=async offset=>{
+  const j=await api('GET',path,queue?null:recent?{limit:50}:{limit:50,offset}); if(no!==viewNo) return;
+  const seen=new Set(), add=(queue?j?.queue:j?.items||[])?.map(x=>queue?x:x?.item||x?.track).filter(x=>x?.uri&&x.type!=='episode'&&!(recent&&(seen.has(x.uri)||!seen.add(x.uri))))||[];
+  if(!offset) box.replaceChildren();
+  box.append(...add.map(x=>{const i=songs.push(x)-1;
+   return row(x.name,spArtist(x),x.album?.images?.at(-1)?.url,'list',()=>{spLoad(x);if(narrow()) showLib(false)},x.is_local||queue?null:async()=>{spLoad(x);await play(from(i))},x.uri)}));
+  if(!songs.length) box.append(note('Nic tu není.'));
+  if(!queue&&!recent&&j?.next){const b=document.createElement('button');b.type='button';b.textContent='Načíst další';b.onclick=async()=>{b.disabled=true;try{await page(offset+50);b.remove()}catch(e){b.disabled=false;spSay(explain(e),true)}};box.append(b)}
+  filter();
+ };
+ try{await page(0)}catch(e){if(no===viewNo) box.replaceChildren(failNote(e))}
+}
+$('libBack').onclick=home;
+function showLib(on,save){$('lib').hidden=!on;document.body.classList.toggle('lib',on);$('libBtn').setAttribute('aria-expanded',on);if(save&&!narrow()) store('knihovna',on?'1':'0')}
+$('libBtn').onclick=()=>showLib($('lib').hidden,true); $('libClose').onclick=()=>showLib(false,true);
+
+function spUI(){
+ const on=!!tok; $('spOn').hidden=!on; $('spSet').hidden=on; $('spUri').textContent=spHere; $('spId').value=store('spotify-id')||'';
+ $('spFile').hidden=spWeb; $('spForm').hidden=!spWeb; $('spScope').hidden=!on||fullScope();
+ $('player').hidden=!on; $('libBtn').hidden=!on; document.body.classList.toggle('con',on);
+ showLib(on&&!narrow()&&store('knihovna')!=='0'); if(curItem) spItem(curItem); if(on){drawPlayer();home()}
+}
+$('spF').onsubmit=e=>{e.preventDefault();login($('spId').value.trim())};
+$('spAgain').onclick=()=>login(tok.id);
 $('spFollow').checked=store('spotify-sledovat')!=='0';
-$('spFollow').onchange=()=>{store('spotify-sledovat',$('spFollow').checked?'1':'0');if($('spFollow').checked) spPoll()};
-$('spOut').onclick=()=>{clearTimeout(spTimer);spSave(null);spKey='';spSay('');spUI()};
+$('spFollow').onchange=()=>{store('spotify-sledovat',$('spFollow').checked?'1':'0');if($('spFollow').checked){lastNow='';spPoll()}};
+$('spOut').onclick=()=>logout();
 (async()=>{
- const p=new URLSearchParams(location.search);
+ const p=new URLSearchParams(location.search); let msg='';
  if(p.has('state')&&(p.has('code')||p.has('error'))){
   history.replaceState(null,'',location.pathname);
   let l=null; try{l=JSON.parse(sessionStorage.getItem('spotify-login'));sessionStorage.removeItem('spotify-login')}catch{}
-  if(p.has('error')) spSay('Přihlášení ke Spotify bylo zrušeno.');
-  else if(!l||l.state!==p.get('state')) spSay('Přihlášení se nepodařilo ověřit, zkuste to znovu.');
+  if(p.has('error')) msg='Přihlášení ke Spotify bylo zrušeno.';
+  else if(!l||l.state!==p.get('state')) msg='Přihlášení se nepodařilo ověřit, zkuste to znovu.';
   else try{await spToken({grant_type:'authorization_code',code:p.get('code'),redirect_uri:spHere,client_id:l.id,code_verifier:l.verifier})}
-  catch(e){spSay('Přihlášení ke Spotify selhalo ('+e.message+').')}
+  catch(e){msg='Přihlášení ke Spotify selhalo ('+e.message+').'}
  }
- spUI(); spPoll();
+ spUI(); spSay(msg); spPoll();
 })();
 
 $('ownGo').onclick=()=>{$('spFollow').checked=false;shown='';const text=$('own').value.replace(/\r/g,'').trim(); if(!text) return;

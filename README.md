@@ -18,4 +18,5 @@ Přihlášení se ukládá jen v prohlížeči.
 
 | Verze | Datum | Změna |
 |---|---|---|
+| 3.0 | 18. 12. 2026 | Knihovna a playlisty, přehrávač, zařízení, ukládání skladeb, fronta |
 | 2.4 | 18. 12. 2026 | Napojení na Spotify, první verze na webu |
