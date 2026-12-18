@@ -105,7 +105,8 @@ small{font-size:13px;color:var(--soft)}
 .stuck .bar{background:color-mix(in srgb,var(--hero) 30%,var(--panel));box-shadow:0 6px 18px rgb(0 0 0/.18)}
 .bar .ico svg{width:24px;height:24px}
 #acts{display:flex;align-items:center;gap:4px}
-#tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-left:auto;font-size:14px}
+#tools{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:14px}#toolsIn{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;animation:toolsIn .2s ease-out}
+#tools.shut #toolsIn{display:none}@keyframes toolsIn{from{opacity:0;transform:translateX(8px)}}@media (prefers-reduced-motion:reduce){#toolsIn{animation:none}}
 .bar .round{width:48px;height:48px}.bar .round svg{width:22px;height:22px}
 .seg{display:flex;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:99px;padding:3px;position:relative}
 .seg button{padding:5px 11px;border-radius:99px;font-weight:600;position:relative;z-index:1;transition:color .2s}
@@ -114,6 +115,7 @@ small{font-size:13px;color:var(--soft)}
 .seg i{position:absolute;top:3px;bottom:3px;left:0;border-radius:99px;background:var(--ink);transition:transform .28s cubic-bezier(.2,.8,.2,1),width .28s}
 #size{width:44px}.aa{display:flex;align-items:center;gap:7px;font-weight:700}.aa small{color:inherit}
 #auto{display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;color:var(--soft)}
+#nudge{display:flex;align-items:center}#nudge button{padding:3px 7px;border-radius:8px;color:var(--soft);font:inherit;transition:color .15s,background .15s}#nudge button:hover{color:var(--ink);background:var(--up)}#offV{min-width:52px}#offV.on{color:var(--accent)}
 #play{padding:7px 10px;display:flex;align-items:center;gap:6px;color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,transparent)}
 #play svg{width:15px;height:15px}
 #dur{width:36px;border:0;border-bottom:1px solid var(--soft);background:none;text-align:center;padding:2px 0;color:var(--ink)}
@@ -280,11 +282,12 @@ dialog form{display:flex;gap:8px;justify-content:flex-end}
  <section class="view" id="vSong" hidden>
   <div class="hero" id="songHero"><img id="cover" class="big" alt="" hidden><span id="noCover" class="big" data-i="note"></span><div><h1 id="name"></h1><p id="by"></p></div></div>
   <div class="bar"><div id="acts" hidden><button type="button" class="round" id="aPlay" aria-label="Play this song" data-i="play"></button><button type="button" class="ico" id="aLike" data-i="heart"></button><button type="button" class="ico" id="aAdd" aria-label="Add to playlist" title="Add to playlist" data-i="plus"></button><button type="button" class="ico" id="aQueue" aria-label="Add to queue" title="Add to queue" data-i="queue"></button></div>
-   <div id="tools" hidden>
+   <div id="tools" hidden><div id="toolsIn">
     <div class="seg" id="view" role="group" aria-label="Translation layout"><i></i><button type="button" data-v="par">Side by side</button><button type="button" data-v="inter">Interlinear</button></div>
     <label class="aa" title="Font size"><small>A</small><input type="range" id="size" min="13" max="56" aria-label="Font size">A</label>
-    <div id="auto"><button type="button" class="pill" id="play"></button><span id="pos">0:00</span>/<input id="dur" aria-label="Song length (min:s)" title="Song length, editable"></div>
-    <button type="button" class="ico" id="focus" aria-pressed="false" aria-label="Focus" title="Focus (dims everything else)" data-i="focus"></button>
+    <div id="auto"><button type="button" class="pill" id="play"></button><span id="pos">0:00</span>/<input id="dur" aria-label="Song length (min:s)" title="Song length, editable"><span id="nudge" hidden><button type="button" id="offL" aria-label="Lyrics earlier by 0.25 s" title="Lyrics earlier by 0.25 s ([)">‹</button><button type="button" id="offV" title="Lyrics timing. Option+click a line to set it to what you hear now">0.00 s</button><button type="button" id="offR" aria-label="Lyrics later by 0.25 s" title="Lyrics later by 0.25 s (])">›</button></span></div>
+    <button type="button" class="ico" id="focus" aria-pressed="false" aria-label="Focus" title="Focus (dims everything else)" data-i="focus"></button></div>
+    <button type="button" class="ico" id="toolsBtn" aria-expanded="true" aria-controls="tools" data-i="tune"></button>
    </div></div>
   <div id="status" role="status"></div>
   <div id="song"></div>
@@ -295,7 +298,7 @@ dialog form{display:flex;gap:8px;justify-content:flex-end}
  <section id="nextBox" hidden><h2>Next in queue</h2><div id="spNext"></div></section>
  <section id="mediaBox" hidden><h2>About this song</h2><div id="media"></div></section>
  <section id="vbox" hidden><h2>Lyrics versions found</h2><div id="versions"></div></section>
- <p id="foot">Parallels 4.5 (18 December 2026). Not an official Spotify app. Lyrics: LRCLIB, lyrics.ovh. Translation: Google Translate, MyMemory. Covers: Apple Music, Spotify. Links: MusicBrainz, Wikidata.</p>
+ <p id="foot">Parallels 4.6 (18 December 2026). Not an official Spotify app. Lyrics: LRCLIB, lyrics.ovh. Translation: Google Translate, MyMemory. Covers: Apple Music, Spotify. Links: MusicBrainz, Wikidata.</p>
 </aside>
 <section id="player" aria-label="Player" hidden>
  <div id="plNow"></div>
@@ -478,7 +481,7 @@ const IC={focus:'M3 3h7v2.200H5.200V10H3zM14 3h7v7h-2.200V5.200H14zM3 14h2.200v4
  plus:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm-1 3.500h2V11h3.500v2H13v3.500h-2V13H7.500v-2H11z',
  queue:'M3 5h18v2H3zM3 10.500h18v2H3zM3 16h9v2H3zM15 14.500v6l5-3z',clock:'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v4.600l3.600 2.100-1 1.700L11 12.700V7z',
  back:'M15.500 4l1.700 1.700L10.900 12l6.300 6.300-1.700 1.700L7.500 12z',go:'M13 5l7 7-7 7-1.500-1.500 4.400-4.400H4v-2.200h11.900l-4.400-4.400z',
- lib:'M4 4h2.200v16H4zM9 4h2.200v16H9zM14 4.600l2.100-.6 4 15.200-2.100.6z',more:'M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+ lib:'M4 4h2.200v16H4zM9 4h2.200v16H9zM14 4.600l2.100-.6 4 15.200-2.100.6z',tune:'M3 6h10v2.200H3zM17 6h4v2.200h-4zM14 4h2v6.200h-2zM3 16h3v2.200H3zM10 16h11v2.200H10zM7 14h2v6.200H7z',more:'M5 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
  pen:'M4 5h11v2H4zM4 10h8v2H4zM4 15h6v2H4zM19 9.500l2 2-7.500 7.500-2.800.8.800-2.800z',side:'M3 4h18v16H3zm2 2v12h8.500V6zm10.500 0v12H19V6z',
  sun:'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1.500h2V5h-2zM11 19h2v3.500h-2zM1.500 11H5v2H1.500zM19 11h3.500v2H19zM4 5.400L5.400 4l2.500 2.500-1.400 1.400zM16.100 17.500l1.400-1.400L20 18.600 18.600 20zM4 18.600l2.500-2.500 1.400 1.400L5.400 20zM16.100 6.500L18.600 4 20 5.400l-2.500 2.500z',moon:'M20.500 14.500A8.700 8.700 0 0 1 9.500 3.500a9 9 0 1 0 11 11z',
  note:'M9 4l11-2v13.500a3.300 3.300 0 1 1-2.200-3.100V6.800L11.200 8v9.500A3.300 3.300 0 1 1 9 14.400z',text:'M3 4h11v2.200H3zM3 9h8v2.200H3zM3 14h11v2.200H3zM3 19h7v2.200H3zM17 4h4v2.200h-4zM14 9h7v2.200h-7zM17 14h4v2.200h-4zM13 19h8v2.200h-8z',
@@ -551,7 +554,7 @@ async function show(item,id){
  [...$('versions').children].forEach((b,i)=>b.setAttribute('aria-current',items[i]===item));
  stop(); t=0; last=null; durEdited=false; setSync(null); center.scrollTop=cur==='vSong'?0:center.scrollTop;
  setDur(item.dur||Math.max(60,item.text.split('\n').filter(l=>l.trim()).length*4.5));
- side(item,id); draw(item.text); setSync(item.times); spSync(); say('');
+ side(item,id); draw(item.text); setSync(item.times,'posun:'+norm(item.title+' '+item.artist)+':'+Math.round(item.dur||0)); spSync(); say('');
  try{
   const tr=await translate(item.text); if(id!==run) return;
   if(tr.lang==='en'){$('song').classList.add('single');say('These lyrics are already in English. If you want the original wording, try another version in the right panel.');return}
@@ -661,7 +664,8 @@ const clock=x=>{x=Math.max(0,Math.round(x));return Math.floor(x/60)+':'+String(x
 var t=0, D=180, last=null, playing=false, durEdited=false, prev=0;
 // Scroll range: first line centered to last line centered.
 // Synced mode follows Spotify when these lyrics match; otherwise it runs on its own clock.
-var sync=null, curLine=-1, holdUntil=0;
+// off shifts every timestamp (seconds, + = lyrics later) and is kept per song version.
+var sync=null, curLine=-1, holdUntil=0, off=0, offKey='';
 const still=matchMedia('(prefers-reduced-motion:reduce)');
 // True when the currently displayed lyrics belong to the active Spotify track.
 const spMatch=()=>!!(state?.item?.uri&&curItem?.uri===state.item.uri);
@@ -673,13 +677,14 @@ function spSync(){
  }else if(playing) stop();
  sync?paint():place();
 }
-function setSync(times){
+function setSync(times,key){
+ offKey=times&&key||''; off=offKey&&+store(offKey)||0; showOff();
  curLine=-1; holdUntil=0; sync=times?[...$('song').querySelectorAll('[data-n]')].filter(b=>times[b.dataset.n]!==undefined).map(b=>({at:times[b.dataset.n],row:b.parentNode})):null;
  $('vSong').classList.remove('syncing'); $('dur').disabled=!!sync; playLabel();
- for(const [k,l] of (sync||[]).entries()){l.row.classList.add('tap'); l.row.onclick=()=>{if(!getSelection().toString()) jump(k)}}
+ for(const [k,l] of (sync||[]).entries()){l.row.classList.add('tap'); l.row.onclick=e=>{if(getSelection().toString()) return; e.altKey?align(k):jump(k)}}
 }
 function paint(force){
- let k=-1; while(k+1<sync.length&&sync[k+1].at<=t+.15) k++;
+ let k=-1; while(k+1<sync.length&&sync[k+1].at+off<=t+.15) k++;
  $('pos').textContent=clock(t); if(k===curLine&&!force) return; curLine=k;
  sync.forEach((l,i)=>{l.row.classList.toggle('cur',i===k);l.row.classList.toggle('past',i<k)});
  if(performance.now()<holdUntil&&!force) return;
@@ -687,7 +692,17 @@ function paint(force){
  center.scrollTo({top:center.scrollTop+a.top+a.height/2-c.top-c.height*.45,behavior:still.matches?'auto':'smooth'});
 }
 // Clicking a line moves Spotify there too, when connected; the local clock covers the gap until Spotify answers.
-function jump(k){if(!sync?.[k]) return; t=sync[k].at; holdUntil=0; if(!playing) $('play').click(); else prev=performance.now(); paint(true); if(fullScope()) spJump(t)}
+function jump(k){if(!sync?.[k]) return; t=Math.max(0,sync[k].at+off); holdUntil=0; if(!playing) $('play').click(); else prev=performance.now(); paint(true); if(fullScope()) spJump(t)}
+function showOff(){$('nudge').hidden=!offKey; const v=Math.abs(off)<.005?0:off; $('offV').textContent=(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2)+' s'; $('offV').classList.toggle('on',!!v)}
+function setOff(v){off=Math.round(Math.max(-60,Math.min(60,v))*100)/100;
+ if(offKey) try{off?localStorage.setItem(offKey,off):localStorage.removeItem(offKey)}catch{}
+ showOff(); if(sync){holdUntil=0;paint(true)}}
+// Option+click: the clicked line is what is playing right now.
+function align(k){const now=spMatch()?progress()/1000:playing?t:null;
+ if(now===null) return spSay('Start the song first, then Option+click the line you hear.',true);
+ t=now; setOff(now-sync[k].at); spSay('Lyrics timing set to '+$('offV').textContent+'.',true)}
+$('offL').onclick=()=>setOff(off-.25); $('offR').onclick=()=>setOff(off+.25);
+$('offV').onclick=()=>menu('Lyrics timing',[['Earlier by 0.25 s',()=>setOff(off-.25)],['Later by 0.25 s',()=>setOff(off+.25)],['Earlier by 1 s',()=>setOff(off-1)],['Later by 1 s',()=>setOff(off+1)],['Reset to original timing',()=>setOff(0)]]);
 for(const e of ['wheel','touchmove']) center.addEventListener(e,()=>{holdUntil=performance.now()+3500},{passive:true});
 function range(){const r=$('song').getBoundingClientRect(),c=center.getBoundingClientRect(),y=center.scrollTop-c.top-c.height/2;return [r.top+y,r.bottom+y]}
 function place(){if(sync) return paint(true); const [a,b]=range(); center.scrollTop=a+(b-a)*t/D; last=center.scrollTop; $('pos').textContent=clock(t)}
@@ -710,10 +725,15 @@ function setFocus(on){
  $('focus').title=on?'Exit focus (Esc)':'Focus (dims everything else)'; $('focus').setAttribute('aria-pressed',on); $('focus').blur();
 }
 $('focus').onclick=()=>{drawers();setFocus(!inFocus())};
+// The lyrics toolbar folds into one button; the choice is remembered.
+function setTools(open){$('tools').classList.toggle('shut',!open);const n=open?'Hide controls':'Show controls',b=$('toolsBtn');b.setAttribute('aria-expanded',open);b.setAttribute('aria-pressed',open);b.title=n;b.setAttribute('aria-label',n);if(open) moveSeg()}
+setTools(store('ovladanie')==='1');
+$('toolsBtn').onclick=()=>{const open=$('tools').classList.contains('shut');setTools(open);store('ovladanie',open?'1':'0')};
 $('shade').onclick=()=>inFocus()?setFocus(false):drawers();
 addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!document.querySelector('dialog[open]')){inFocus()?setFocus(false):body.classList.contains('drawer')&&drawers()}
  else if(e.key.toLowerCase()==='s'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&cur==='vSong'&&!$('tools').hidden&&!e.target.closest('input,textarea,dialog')) $('play').click();
+ else if(sync&&cur==='vSong'&&(e.key==='['||e.key===']')&&!e.metaKey&&!e.ctrlKey&&!e.target.closest('input,textarea,dialog')){e.preventDefault();setOff(off+(e.key===']'?.25:-.25))}
  else if(sync&&cur==='vSong'&&(e.key==='ArrowUp'||e.key==='ArrowDown')&&$('vSong').classList.contains('syncing')&&!e.target.closest('input,textarea,dialog')){e.preventDefault();jump(Math.max(0,curLine+(e.key==='ArrowUp'?-1:1)))}
  else if(e.key===' '&&!e.target.closest('button,input,textarea,a,dialog')){e.preventDefault(); inFocus()||$('player').hidden?cur==='vSong'&&!$('tools').hidden&&$('play').click():$('plPlay').click()}
 });

@@ -20,6 +20,7 @@ Spotify Premium is required. The login is stored only in your browser.
 
 | Version | Date | Change |
 |---|---|---|
+| 4.6 | 18 December 2026 | Adjustable lyrics timing per song, toolbar folds into one button |
 | 4.5 | 18 December 2026 | Lyrics follow Spotify playback; click a line to play the song from there |
 | 4.4 | 18 December 2026 | Timed lyrics running on their own clock, click a line to align |
 | 4.3 | 18 December 2026 | English interface |
