@@ -20,6 +20,7 @@ Přihlášení se ukládá jen v prohlížeči.
 
 | Verze | Datum | Změna |
 |---|---|---|
+| 4.2 | 18. 12. 2026 | Černo-zelená paleta |
 | 4.1 | 18. 12. 2026 | Název Parallels, opravené tlačítko textu v přehrávači |
 | 4.0 | 18. 12. 2026 | Nový název Dvojzpěv, nové rozložení a vzhled, animace, domovská stránka, seznamy skladeb |
 | 3.0 | 18. 12. 2026 | Knihovna a playlisty, přehrávač, zařízení, ukládání skladeb, fronta |
